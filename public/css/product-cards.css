@@ -1,0 +1,132 @@
+/* 商品カードの共通表示 */
+.product-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+    margin-top: 16px;
+}
+
+.product-card {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #EEECE8;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    color: #333333;
+    text-decoration: none;
+    position: relative;
+}
+
+.product-card-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    margin: 8px 8px 0;
+    overflow: hidden;
+    border-radius: 6px;
+    background-color: #EEECE8;
+    color: #808080;
+    font-size: 12px;
+}
+
+.product-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-card-info {
+    padding: 10px 8px 12px;
+}
+
+.product-card-name {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.product-card-price {
+    margin: 6px 0 0;
+    color: #D45C55;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.product-card-price small {
+    color: #808080;
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.product-card:focus-visible {
+    outline: 3px solid #5E935B;
+    outline-offset: 3px;
+}
+
+.product-cards-empty {
+    padding: 24px 0;
+    color: #808080;
+    text-align: center;
+}
+
+/* カード内の商品詳細リンク */
+.product-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-card-link:focus-visible {
+    outline: 3px solid #5E935B;
+    outline-offset: -3px;
+}
+
+/* 商品画像の右上に置くハート */
+.product-favorite {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #EEECE8;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    color: #D45C55;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.product-favorite:focus-visible {
+    outline: 3px solid #5E935B;
+    outline-offset: 2px;
+}
+
+.product-favorite:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* PCではカードが大きくなりすぎないよう4列 */
+@media (min-width: 768px) {
+    .product-cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .product-card-name {
+        font-size: 16px;
+    }
+
+    .product-card-price {
+        font-size: 18px;
+    }
+}
