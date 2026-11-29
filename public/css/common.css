@@ -54,11 +54,6 @@ body{
 }
 
 
-/* 入力欄ラベル「※必須」ラベルと入力欄の間隔を調整するための共通スタイル
-.form-field{
-
-} */
-
 /* 入力欄のラベルの共通スタイル*/ 
 .form-label{
     display: block;
@@ -188,4 +183,82 @@ body{
     border: 1px solid rgba(0, 0, 0, 0.08);
     border-radius: 50%;
     background-color: #CCCCCC;
+}
+
+/* 共通の数量選択 */
+.stock-edit-quantity,
+.user-product-quantity {
+    display: inline-flex;
+    align-items: stretch;
+    overflow: hidden;
+
+    border: 1.5px solid #CBCAC8;
+    border-radius: 10px;
+    background-color: #F9F7F3;
+}
+
+.stock-edit-quantity button,
+.stock-edit-quantity input,
+.user-product-quantity button,
+.user-product-quantity input {
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+
+    background-color: #F9F7F3;
+    color: #808080;
+    font-family: inherit;
+    font-weight: 400;
+    line-height: normal;
+    text-align: center;
+}
+
+.stock-edit-quantity button,
+.user-product-quantity button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.stock-edit-quantity input,
+.user-product-quantity input {
+    width: 48px;
+    min-width: 0;
+    padding: 0 4px;
+
+    border-right: 1.5px solid #CBCAC8;
+    border-left: 1.5px solid #CBCAC8;
+    font-size: 18px;
+    appearance: textfield;
+}
+
+/* 数値入力欄の標準の上下矢印を非表示 */
+.stock-edit-quantity input::-webkit-inner-spin-button,
+.stock-edit-quantity input::-webkit-outer-spin-button,
+.user-product-quantity input::-webkit-inner-spin-button,
+.user-product-quantity input::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+}
+
+.stock-edit-quantity button:disabled,
+.user-product-quantity button:disabled {
+    background-color: #BBBBBB;
+    color: #66625D;
+    cursor: not-allowed;
+}
+
+
+.stock-edit-quantity button:focus-visible,
+.stock-edit-quantity input:focus-visible,
+.user-product-quantity button:focus-visible,
+.user-product-quantity input:focus-visible {
+    outline: 2px solid #5E935B;
+    outline-offset: -4px;
 }

@@ -1,0 +1,45 @@
+/* 星とレビュー件数 */
+.product-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0 12px;
+}
+
+.product-rating-stars {
+    display: inline-flex;
+    gap: 2px;
+}
+
+.product-rating-star {
+    position: relative;
+    display: inline-block;
+    color: #CBCAC8;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.product-rating-star > i {
+    display: block;
+}
+
+/* 灰色の星に黄色の星を重ね、指定された幅だけ表示 */
+.product-rating-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    overflow: hidden;
+    color: #EFD035;
+}
+
+.product-rating-fill > i {
+    display: block;
+}
+
+.product-rating-count {
+    color: #808080;
+    font-size: 12px;
+    position: relative;
+    top: 4px;
+}

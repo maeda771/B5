@@ -77,11 +77,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="../css/common.css">
     <link rel="stylesheet" href="../css/product-summary.css">
     <link rel="stylesheet" href="../css/stock-edit.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <script src="../js/color-label.js" defer></script>
     <script src="../js/stock-edit.js" defer></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <script src="../js/common-list.js" defer></script>
     <script src="../js/product-delete.js" defer></script>
+    <script src="../js/quantity-control.js" defer></script>
     <title>在庫変更画面</title>
 </head>
 <body class="has-header">
@@ -149,7 +150,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                             $colorCode, ENT_QUOTES, 'UTF-8'
                                         ) ?>">
                                         <span class="stock-edit-choice-label">
-                                            <span class="stock-edit-color-dot"
+                                            <span class="product-color-dot"
                                                 style="background-color: #<?= $colorCode ?>">
                                             </span>
 
@@ -187,10 +188,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <span class="stock-edit-number">2</span>
                     数量
                 </h2>
-                <div class="stock-edit-quantity">
-                    <button type="button" id="stock-quantity-minus">−</button>
+                <div class="stock-edit-quantity"  data-quantity-control>
+                    <button type="button" id="stock-quantity-minus" data-quantity-minus>−</button>
                     <input type="number" name="quantity" id="stock-quantity" value="<?= htmlspecialchars($quantity, ENT_QUOTES, 'UTF-8') ?>" step="1" required>
-                    <button type="button" id="stock-quantity-plus">＋</button>
+                    <button type="button" id="stock-quantity-plus" data-quantity-plus>＋</button>
                 </div>
             </section>
             <!-- 在庫内容 -->
