@@ -24,7 +24,6 @@ try {
     http_response_code(500);
     exit('DB接続失敗：MySQLの起動と接続設定を確認してください。');
 }
-
 // このファイルをブラウザで直接開いたときだけ表示する。
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     echo 'DB接続成功';

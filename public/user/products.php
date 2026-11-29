@@ -4,10 +4,24 @@
 require_once __DIR__ . '/../../app/db.php';
 require_once __DIR__ . '/../../app/products/search.php';
 
-// 表示する共通部品を読み込む(並べ替え・絞り込み・ページ切り替え)
+// お気に入りに使うログイン情報・CSRF・取得処理
+require_once __DIR__ . '/../../app/auth.php';
+require_once __DIR__ . '/../../app/csrf.php';
+require_once __DIR__ . '/../../app/favorites/find.php';
+
+$token = getCsrfToken();
+$memberId = getMemberId();
+
+// 未ログインの場合は、登録済みの商品なしとして表示
+$favoriteProductIds = $memberId !== false
+    ? getFavoriteProductIds($pdo, (int) $memberId)
+    : [];
+
+// 表示する共通部品を読み込む(並べ替え・絞り込み・ページ切り替え・商品カード)
 require_once __DIR__ . '/../../app/views/components/list/sort.php';
 require_once __DIR__ . '/../../app/views/components/list/filter.php';
 require_once __DIR__ . '/../../app/views/components/list/pagination.php';
+require_once __DIR__ . '/../../app/views/components/product-cards.php';
 // 選択条件引継ぎの共通処理を読み込む
 require_once __DIR__ . '/../../app/views/components/list/helpers.php';
 
@@ -71,9 +85,12 @@ $pageUrl = createListPageUrl('products.php', [
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="<?= htmlspecialchars($token, ENT_QUOTES, 'UTF-8') ?>">
     <link rel="stylesheet" href="../css/common.css">
     <link rel="stylesheet" href="../css/common-list.css">
+    <link rel="stylesheet" href="../css/product-cards.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="../js/favorite.js" defer></script>
     <script src="../js/common-list.js" defer></script>
     <title>商品一覧画面</title>
 </head>
@@ -100,23 +117,8 @@ $pageUrl = createListPageUrl('products.php', [
 
         <p>全 <?= number_format($totalCount) ?> 件</p>
 
-        <!-- 商品表示(仮) -->
-        <?php foreach ($products as $product): ?>
-        <div>
-            <p>
-                <?= htmlspecialchars(
-                    $product['product_name'],
-                    ENT_QUOTES,
-                    'UTF-8'
-                ) ?>
-            </p>
-
-            <p>
-                ¥<?= number_format($product['product_price']) ?>
-            </p>
-        </div>
-        <?php endforeach; ?>
-
+        <!-- 商品カード -->
+        <?php renderProductCards($products, $favoriteProductIds); ?>
         <!-- ページ切り替え -->
         <?php
         renderListPagination($page, $totalPages, $pageUrl);
