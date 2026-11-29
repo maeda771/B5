@@ -69,11 +69,11 @@
 
 ### 8. お気に入り（利用者）
 
-担当者：未定
+担当者：前田
 
 | 画面ID | 画面名 | パス | 画面URL | 進捗 |
 | --- | --- | --- | --- | --- |
-| U18 | お気に入り画面 | [public/user/favorites.php](public/user/favorites.php) | [開く](http://localhost/B5/public/user/favorites.php) | 未着手 |
+| U18 | お気に入り画面 | [public/user/favorites.php](public/user/favorites.php) | [開く](http://localhost/B5/public/user/favorites.php) | 完了 |
 
 ### 9. カート・購入（利用者）
 
