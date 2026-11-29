@@ -81,7 +81,7 @@ $pageUrl = createListPageUrl('products.php', [
 
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -101,7 +101,7 @@ $pageUrl = createListPageUrl('products.php', [
     ?>
 
     <main class="c-list-page">
-        <!-- 並べ替え -->
+        <!-- 並べ替え・絞り込み -->
         <form action="products.php" method="get" class="c-list-form" data-list-form>
             <!-- 検索文字と表示件数を引き継ぐ -->
             <input type="hidden" name="keyword"

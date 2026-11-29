@@ -60,12 +60,12 @@
 
 ### 7. 検索・並び替え・しぼり込み（利用者）
 
-担当者：未定
+担当者：前田
 
 | 画面ID | 画面名 | パス | 画面URL | 進捗 |
 | --- | --- | --- | --- | --- |
-| U16 | 検索画面 | [public/user/search.php](public/user/search.php) | [開く](http://localhost/B5/public/user/search.php) | 未着手 |
-| U17 | 並び替え・しぼり込み画面 | [public/user/search.php](public/user/search.php) | [開く](http://localhost/B5/public/user/search.php) | 未着手 |
+| U16 | 検索画面 | [public/user/search.php](public/user/search.php) | [開く](http://localhost/B5/public/user/search.php) | 完了 |
+| U17 | 並び替え・しぼり込み画面 | [public/user/search.php](public/user/search.php) | [開く](http://localhost/B5/public/user/search.php) | 完了 |
 
 ### 8. お気に入り（利用者）
 

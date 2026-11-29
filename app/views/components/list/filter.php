@@ -46,7 +46,7 @@ function renderListFilter(array $groups): void
                                     type="range"
                                     name="min_price"
                                     min="0"
-                                    max="100000"
+                                    max="10000"
                                     step="1"
                                     value="<?= (int) $group['min'] ?>"
                                     data-list-default="0"
@@ -57,10 +57,10 @@ function renderListFilter(array $groups): void
                                     type="range"
                                     name="max_price"
                                     min="0"
-                                    max="100000"
+                                    max="10000"
                                     step="1"
                                     value="<?= (int) $group['max'] ?>"
-                                    data-list-default="100000"
+                                    data-list-default="10000"
                                     data-price-max
                                     aria-label="価格の上限"
                                 >
