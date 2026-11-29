@@ -35,7 +35,7 @@ function normalizeProductConditions(array $input, array $settings = []): array
     if ($settings['priceFilter'] ?? false) {
         $prices = [];
 
-        foreach (['min_price' => 0, 'max_price' => 100000] as $key => $default) {
+        foreach (['min_price' => 0, 'max_price' => 10000] as $key => $default) {
             $value = $input[$key] ?? null;
 
             $number = is_scalar($value)
@@ -44,7 +44,7 @@ function normalizeProductConditions(array $input, array $settings = []): array
 
             $prices[$key] = $number === false
                 ? $default
-                : max(0, min(100000, $number));
+                : max(0, min(10000, $number));
         }
 
         // 下限と上限が逆の場合は入れ替え
