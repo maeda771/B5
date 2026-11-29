@@ -101,11 +101,11 @@
 
 ### 11. 商品一覧（利用者）
 
-担当者：未定
+担当者：前田
 
 | 画面ID | 画面名 | パス | 画面URL | 進捗 |
 | --- | --- | --- | --- | --- |
-| U11 | 商品一覧画面 | [public/user/products.php](public/user/products.php) | [開く](http://localhost/B5/public/user/products.php) | 未着手 |
+| U11 | 商品一覧画面 | [public/user/products.php](public/user/products.php) | [開く](http://localhost/B5/public/user/products.php) | 完了 |
 
 ### 12. 商品詳細（利用者）
 
@@ -139,21 +139,21 @@
 
 ### 15. 注文管理（管理者）
 
-担当者：未定
+担当者：前田
 
 | 画面ID | 画面名 | パス | 画面URL | 進捗 |
 | --- | --- | --- | --- | --- |
-| A10 | 注文履歴画面 | [public/admin/orders.php](public/admin/orders.php) | [開く](http://localhost/B5/public/admin/orders.php) | 未着手 |
-| A11 | 注文詳細画面 | [public/admin/order.php](public/admin/order.php) | [開く](http://localhost/B5/public/admin/order.php) | 未着手 |
+| A10 | 注文履歴画面 | [public/admin/orders.php](public/admin/orders.php) | [開く](http://localhost/B5/public/admin/orders.php) | 完了 |
+| A11 | 注文詳細画面 | [public/admin/order.php](public/admin/order.php) | [開く](http://localhost/B5/public/admin/order.php) | 完了 |
 
 ### 16. 会員管理（管理者）
 
-担当者：未定
+担当者：前田
 
 | 画面ID | 画面名 | パス | 画面URL | 進捗 |
 | --- | --- | --- | --- | --- |
-| A12 | 会員一覧画面 | [public/admin/members.php](public/admin/members.php) | [開く](http://localhost/B5/public/admin/members.php) | 未着手 |
-| A13 | 会員詳細画面 | [public/admin/member.php](public/admin/member.php) | [開く](http://localhost/B5/public/admin/member.php) | 未着手 |
+| A12 | 会員一覧画面 | [public/admin/members.php](public/admin/members.php) | [開く](http://localhost/B5/public/admin/members.php) | 完了 |
+| A13 | 会員詳細画面 | [public/admin/member.php](public/admin/member.php) | [開く](http://localhost/B5/public/admin/member.php) | 完了 |
 
 
 # フォルダ構成
