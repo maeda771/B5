@@ -67,7 +67,8 @@ $pageUrl = createListPageUrl('favorites.php', []);
         <?php if (!$totalCount): ?>
             <p>お気に入りに登録した商品はありません。</p>
         <?php else: ?>
-            <?php renderProductCards($products, $favoriteProductIds); ?>
+            <!-- 商品カードの表示 -->
+            <?php renderProductCards($products,$favoriteProductIds,$pageUrl($page)); ?>
 
             <?php
             renderListPagination($page, $totalPages, $pageUrl);

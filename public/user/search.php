@@ -131,7 +131,7 @@ $pageUrl = createListPageUrl('search.php', [
         <p>全 <?= number_format($totalCount) ?> 件</p>
 
         <!-- 商品カード -->
-        <?php renderProductCards($products, $favoriteProductIds); ?>
+        <?php renderProductCards($products,$favoriteProductIds,$pageUrl($page)); ?>
         <!-- ページ切り替え -->
         <?php
         renderListPagination($page, $totalPages, $pageUrl);

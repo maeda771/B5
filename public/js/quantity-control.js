@@ -9,7 +9,7 @@
         if (!input || !minus || !plus) return;
 
         function changeQuantity(amount) {
-            if (input.disabled || input.readOnly) return;
+            if (input.disabled) return;
 
             const current = Number(input.value);
             const base = Number.isInteger(current) ? current : 0;

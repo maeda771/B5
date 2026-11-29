@@ -2,7 +2,8 @@
 <?php
 function renderProductCards(
     array $products,
-    array $favoriteProductIds = []
+    array $favoriteProductIds = [],
+    string $returnUrl = 'products.php'
 ): void
 {
     ?>
@@ -17,8 +18,15 @@ function renderProductCards(
         ?>
             <article class="product-card">
                 <!-- 商品詳細へのリンク -->
-                <a class="product-card-link"
-                    href="product.php?product_id=<?= (int) $product['product_id'] ?>">
+                    <a class="product-card-link"
+                        href="<?= htmlspecialchars(
+                            'product.php?' . http_build_query([
+                                'product_id' => (int) $product['product_id'],
+                                'return_to' => $returnUrl,
+                            ]),
+                            ENT_QUOTES,
+                            'UTF-8'
+                    ) ?>">
 
                     <div class="product-card-image">
                         <?php if (!empty($product['image'])): ?>
