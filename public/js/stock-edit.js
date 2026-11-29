@@ -16,9 +16,6 @@
                 button.dataset.colorCode
             );
             selected.classList.add('stock-edit-choice-label');
-            selected.querySelector('.product-color-dot')
-                .classList.add('stock-edit-color-dot');
-
             label.replaceChildren(selected);
             picker.open = false;
         });
@@ -46,22 +43,6 @@
             picker.open = false;
         });
     });
-})();
-
-// 在庫の増減数量を変更
-(() => {
-    const quantity = document.querySelector('#stock-quantity');
-    const minus = document.querySelector('#stock-quantity-minus');
-    const plus = document.querySelector('#stock-quantity-plus');
-    if (!quantity || !minus || !plus) return;
-    function changeQuantity(amount) {
-        const current = Number(quantity.value);
-        // 整数でなければ、0を基準に
-        const base = Number.isInteger(current) ? current : 0;
-        quantity.value = base + amount;
-    }
-    minus.addEventListener('click', () => changeQuantity(-1));
-    plus.addEventListener('click', () => changeQuantity(1));
 })();
 
 // 送信後は保存ボタンを押せなくする

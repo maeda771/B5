@@ -109,11 +109,11 @@
 
 ### 12. 商品詳細（利用者）
 
-担当者：未定
+担当者：前田
 
 | 画面ID | 画面名 | パス | 画面URL | 進捗 |
 | --- | --- | --- | --- | --- |
-| U12 | 商品詳細画面 | [public/user/product.php](public/user/product.php) | [開く](http://localhost/B5/public/user/product.php) | 未着手 |
+| U12 | 商品詳細画面 | [public/user/product.php](public/user/product.php) | [開く](http://localhost/B5/public/user/product.php) | 完了 |
 
 ### 13. 商品管理（管理者）
 

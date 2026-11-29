@@ -2,26 +2,41 @@
 <!-- 実装する機能：商品情報と色・サイズ別情報の表示。色・サイズ・数量選択、お気に入り操作、カート追加。同じ商品詳細がカート内にあれば数量を更新する。 -->
 
 <?php
+require_once __DIR__ . '/../../app/db.php';
 require_once __DIR__ . '/../../app/products/find.php';
+require_once __DIR__ . '/../../app/auth.php';
+require_once __DIR__ . '/../../app/csrf.php';
+require_once __DIR__ . '/../../app/favorites/find.php';
 
-// カードのリンクから渡された商品番号を取得する。
+// URLから商品番号を取得
 $productId = filter_input(INPUT_GET, 'product_id', FILTER_VALIDATE_INT);
-
 if (!$productId || $productId < 1) {
     http_response_code(404);
     exit('商品が見つかりません。');
 }
 
-// 削除されていない対象商品を、共通処理で取得する。
+// 削除されていない対象商品を取得
 $product = findProductById($pdo, $productId);
-
 if ($product === null) {
     http_response_code(404);
     exit('商品が見つかりません。');
 }
+
+// 共通処理で色・サイズ別情報を取得
+$variants = getProductVariants($pdo, $productId);
+$colorOptions = groupProductVariantsByColor($variants);
+$sizeOptions = getProductSizes($variants);
+
+// お気に入り
+$token = getCsrfToken();
+$memberId = getMemberId();
+$favoriteProductIds = $memberId !== false
+    ? getFavoriteProductIds($pdo, (int) $memberId)
+    : [];
+$isFavorite = in_array($productId, $favoriteProductIds, true);
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,6 +44,7 @@ if ($product === null) {
     <link rel="stylesheet" href="../css/user-product-detail.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <script src="../js/common-list.js" defer></script>
+    <script src="../js/quantity-control.js" defer></script>
     <title>商品詳細画面</title>
 </head>
 <body class="has-header has-footer">
@@ -72,6 +88,91 @@ if ($product === null) {
         <p class="user-product-description"><?= htmlspecialchars(
             $product['description'], ENT_QUOTES, 'UTF-8'
         ) ?></p>
+
+        <!-- カラー・サイズ・数量の選択 -->
+        <form id="product-cart-form" method="post">
+            <input type="hidden" name="token"
+                value="<?= htmlspecialchars($token, ENT_QUOTES, 'UTF-8') ?>">
+            <input type="hidden" name="product_id"
+                value="<?= (int) $productId ?>">
+            <!-- カラー -->
+            <fieldset class="user-product-options">
+                <legend>カラー</legend>
+                <div class="user-product-choices">
+                    <?php foreach ($colorOptions as $colorId => $color): ?>
+                        <?php
+                        $colorCode = preg_match(
+                            '/\A[0-9a-fA-F]{6}\z/',
+                            $color['code']
+                        ) ? $color['code'] : 'CCCCCC';
+                        ?>
+                        <label class="user-product-color-choice">
+                            <input type="radio"
+                                name="color_id"
+                                value="<?= (int) $colorId ?>"
+                                required>
+                            <span class="product-color-dot user-product-color-dot"
+                                style="background-color: #<?= $colorCode ?>"
+                                title="<?= htmlspecialchars(
+                                    $color['name'], ENT_QUOTES, 'UTF-8'
+                                ) ?>">
+                            </span>
+                            <span class="user-product-choice-name">
+                                <?= htmlspecialchars(
+                                    $color['name'], ENT_QUOTES, 'UTF-8'
+                                ) ?>
+                            </span>
+                        </label>
+                    <?php endforeach; ?>
+                </div>
+            </fieldset>
+            <!-- サイズ -->
+            <fieldset class="user-product-options">
+                <legend>サイズ</legend>
+                <div class="user-product-choices">
+                    <?php foreach ($sizeOptions as $size): ?>
+                        <label class="user-product-size-choice">
+                            <input type="radio"
+                                name="size"
+                                value="<?= htmlspecialchars(
+                                    $size, ENT_QUOTES, 'UTF-8'
+                                ) ?>"
+                                required>
+                            <span>
+                                <?= htmlspecialchars(
+                                    $size, ENT_QUOTES, 'UTF-8'
+                                ) ?>
+                            </span>
+                        </label>
+                    <?php endforeach; ?>
+                </div>
+            </fieldset>
+
+            <!-- 数量 -->
+            <div class="user-product-options" data-quantity-control>
+                <label for="product-quantity">数量</label>
+                <div class="user-product-quantity">
+                    <button type="button"
+                        id="product-quantity-minus" data-quantity-minus>−</button>
+                    <input type="number"
+                        id="product-quantity"
+                        name="quantity"
+                        value="1"
+                        min="1"
+                        step="1"
+                        required>
+                    <button type="button"
+                        id="product-quantity-plus" data-quantity-plus>＋</button>
+                </div>
+            </div>
+
+            <button type="submit"
+                class="common-button user-product-cart-button"
+                disabled>
+                <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                カートに入れる
+            </button>
+        </form>
     </main>
     
 

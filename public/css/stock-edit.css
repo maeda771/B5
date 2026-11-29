@@ -116,15 +116,6 @@
     gap: 6px;
 }
 
-.stock-edit-color-dot {
-    display: inline-block;
-    flex-shrink: 0;
-    width: 14px;
-    height: 14px;
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    border-radius: 50%;
-}
-
 /* カラーを広め、サイズを狭めに横並びで配置 */
 .stock-edit-variants {
     display: grid;
@@ -136,49 +127,6 @@
     min-width: 0;
 }
 
-/* −・数量・＋を横並びにする */
-.stock-edit-quantity {
-    display: inline-flex;
-    align-items: stretch;
-    overflow: hidden;
-
-    border: 1px solid #D5D5D5;
-    border-radius: 5px;
-    background-color: #FFFFFF;
-}
-
-.stock-edit-quantity button,
-.stock-edit-quantity input {
-    height: 36px;
-    border: none;
-    background-color: #FFFFFF;
-    color: #66625D;
-
-    font-family: inherit;
-    font-size: 16px;
-    text-align: center;
-}
-
-.stock-edit-quantity button {
-    width: 36px;
-    cursor: pointer;
-}
-
-.stock-edit-quantity input {
-    width: 64px;
-    min-width: 0;
-    padding: 0 4px;
-    border-right: 1px solid #DEDBD6;
-    border-left: 1px solid #DEDBD6;
-    appearance: textfield;
-}
-
-/* 数値入力欄に標準で付く上下矢印を非表示にする */
-.stock-edit-quantity input::-webkit-inner-spin-button,
-.stock-edit-quantity input::-webkit-outer-spin-button {
-    appearance: none;
-    margin: 0;
-}
 
 /* 変更理由の選択欄 */
 .stock-edit-reason {
