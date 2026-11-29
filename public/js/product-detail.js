@@ -51,6 +51,34 @@
             || (valid && current >= Number(quantity.max));
     }
 
+    // 色・サイズ・数量が有効な場合だけ、カートへ追加できる
+    function updateCartButton() {
+        const color = colorInputs.find(input => input.checked);
+        const size = sizeInputs.find(input => input.checked);
+        const button = form.querySelector('[type="submit"]');
+        if (!button) return;
+        const stock = color && size
+            ? Number(getStocks()[size.value] ?? 0)
+            : 0;
+        const count = quantity.valueAsNumber;
+        button.disabled = !color
+            || !size
+            || size.disabled
+            || !Number.isInteger(count)
+            || count < 1
+            || count > stock;
+    }
+
+    form.addEventListener('change', updateCartButton);
+    quantity.addEventListener('input', updateCartButton);
+    // 送信中の連打を防ぐ
+    form.addEventListener('submit', () => {
+        const button = form.querySelector('[type="submit"]');
+        if (button) {
+            button.disabled = true;
+        }
+    });
+
     // 選択した色の在庫を反映する。
     function updateSizes() {
         const selectedColor = colorInputs.find(input => input.checked);
@@ -104,6 +132,12 @@
         }
         updateSizes();
     }
+    
     initializeSelection();
-    window.addEventListener('pageshow', initializeSelection);
+    updateCartButton();
+
+    window.addEventListener('pageshow', () => {
+        initializeSelection();
+        updateCartButton();
+    });
 })();

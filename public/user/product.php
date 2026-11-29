@@ -1,7 +1,7 @@
-<!-- U12 商品詳細画面 -->
-<!-- 実装する機能：商品情報と色・サイズ別情報の表示。色・サイズ・数量選択、お気に入り操作、カート追加。同じ商品詳細がカート内にあれば数量を更新する。 -->
-
 <?php
+// U12 商品詳細画面
+// 商品情報・色・サイズ・数量の選択、お気に入り操作、カート追加
+
 require_once __DIR__ . '/../../app/db.php';
 require_once __DIR__ . '/../../app/products/find.php';
 require_once __DIR__ . '/../../app/auth.php';
@@ -59,6 +59,12 @@ if (!in_array(
     true
 )) {
     $returnUrl = 'products.php';
+}
+
+// カート追加時のエラー
+$errors = [];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    require __DIR__ . '/../../app/cart/handle-add.php';
 }
 ?>
 <!DOCTYPE html>
@@ -143,8 +149,28 @@ if (!in_array(
             $product['description'], ENT_QUOTES, 'UTF-8'
         ) ?></p>
 
+        <!-- カート追加に失敗した場合 -->
+        <?php if ($errors): ?>
+            <div class="form-error" role="alert">
+                <?php foreach ($errors as $error): ?>
+                    <p><?= htmlspecialchars(
+                        $error, ENT_QUOTES, 'UTF-8'
+                    ) ?></p>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+
         <!-- カラー・サイズ・数量の選択 -->
-        <form id="product-cart-form" method="post">
+        <form id="product-cart-form"
+            action="<?= htmlspecialchars(
+                'product.php?' . http_build_query([
+                    'product_id' => $productId,
+                    'return_to' => $returnUrl,
+                ]),
+                ENT_QUOTES,
+                'UTF-8'
+            ) ?>"
+        method="post">
             <input type="hidden" name="token"
                 value="<?= htmlspecialchars($token, ENT_QUOTES, 'UTF-8') ?>">
             <input type="hidden" name="product_id"
