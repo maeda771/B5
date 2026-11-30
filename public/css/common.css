@@ -8,6 +8,8 @@
 @import url("./order-status.css");
 /* 管理者詳細画面用の共通スタイルを読み込む */
 @import url("./common-detail.css");
+/* 購入商品の共通表示 */
+@import url("./order-item.css");
 
 *{
     margin: 0;

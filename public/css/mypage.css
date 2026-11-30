@@ -97,3 +97,39 @@
     outline: 3px solid #5E935B;
     outline-offset: -3px;
 }
+
+/* PC */
+@media (min-width: 768px) {
+    body.has-footer main.mypage {
+        width: calc(100% - 120px);
+        max-width: none;
+        margin-left: 120px;
+        margin-right: 0;
+        padding-top: 20px;
+    }
+
+    .mypage .mypage-member {
+        gap: 20px;
+        padding: 24px 40px 32px;
+    }
+
+    .mypage .mypage-member-name {
+        font-size: 22px;
+    }
+
+    .mypage .mypage-menu > a {
+        min-height: 64px;
+        padding: 16px 40px;
+        gap: 18px;
+        font-size: 18px;
+    }
+
+    .mypage .mypage-menu > a > i:first-child {
+        width: 28px;
+        font-size: 23px;
+    }
+
+    .mypage .mypage-menu > a > i:last-child {
+        font-size: 13px;
+    }
+}

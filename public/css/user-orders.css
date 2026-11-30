@@ -1,0 +1,125 @@
+/* 注文履歴画面 */
+.user-orders {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 12px 32px;
+    color: #66625D;
+}
+
+/* 期間の切り替え */
+.user-orders-periods {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.user-orders-periods a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 36px;
+    padding: 6px 2px;
+
+    border: 1px solid #DEDBD6;
+    border-radius: 5px;
+    background-color: #FFFFFF;
+    color: #66625D;
+
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+}
+
+.user-orders-periods a.is-current {
+    border-color: #5E935B;
+    background-color: #5E935B;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.user-orders-periods a:focus-visible {
+    outline: 3px solid #333333;
+    outline-offset: 2px;
+}
+
+/* 注文ごとの枠 */
+.user-order {
+    margin-bottom: 18px;
+    padding: 10px;
+    border: 1px solid #DEDBD6;
+    border-radius: 8px;
+}
+
+/* 注文日時・注文番号 */
+.user-order-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 8px;
+
+    padding-bottom: 6px;
+    border-bottom: 1px solid #CBCAC8;
+    color: #808080;
+}
+
+.user-order-heading time {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.user-order-heading > span {
+    font-size: 11px;
+}
+
+/* 注文全体の請求額 */
+.user-order-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 10px;
+    color: #333333;
+}
+
+.user-order-total > span {
+    font-size: 13px;
+}
+
+.user-order-total > strong {
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+/* 注文がない場合 */
+.user-orders-empty {
+    padding: 24px 0;
+    color: #808080;
+    font-size: 15px;
+    text-align: center;
+}
+
+/* PC：左メニューを除いた範囲で中央に配置 */
+@media (min-width: 768px) {
+    body.has-footer main.user-orders {
+        width: calc(100% - 168px);
+        max-width: 800px;
+        margin-left: calc(120px + (100% - 120px - min(800px, 100% - 168px)) / 2);
+        margin-right: auto;
+        padding: 28px 0 40px;
+    }
+
+    .user-orders-periods {
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .user-order {
+        padding: 16px;
+        margin-bottom: 24px;
+    }
+}

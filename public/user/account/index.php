@@ -28,7 +28,7 @@ if (!$member) {
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -60,7 +60,7 @@ if (!$member) {
 
         <!-- 各画面へのメニュー -->
         <nav class="mypage-menu" aria-label="マイページメニュー">
-            <a href="../orders.php">
+            <a href="orders.php">
                 <i class="fas fa-clipboard-list" aria-hidden="true"></i>
                 <span>注文履歴</span>
                 <i class="fas fa-chevron-right" aria-hidden="true"></i>

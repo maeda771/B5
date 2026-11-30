@@ -1,0 +1,106 @@
+/* 購入商品の共通表示 */
+.order-item {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 0;
+    border-bottom: 1px solid #DEDBD6;
+    color: #333333;
+}
+
+/* 商品画像 */
+.order-item-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 72px;
+    overflow: hidden;
+
+    border-radius: 5px;
+    background-color: #EEECE8;
+    color: #808080;
+    font-size: 10px;
+}
+
+.order-item-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 商品名・色・サイズ */
+.order-item-info {
+    min-width: 0;
+}
+
+.order-item-name {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.order-item-variant {
+    margin: 0;
+    color: #808080;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* レビュー登録へのリンク */
+.order-item-review {
+    display: inline-block;
+    margin-top: 5px;
+    color: #5E935B;
+    font-size: 13px;
+    text-underline-offset: 3px;
+}
+
+.order-item-review:focus-visible {
+    outline: 2px solid #5E935B;
+    outline-offset: 3px;
+}
+
+/* 数量・購入時の小計 */
+.order-item-amount {
+    align-self: end;
+    text-align: right;
+}
+
+.order-item-quantity {
+    margin: 0;
+    color: #808080;
+    font-size: 12px;
+}
+
+.order-item-price {
+    margin: 0;
+    color: #222222;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* 狭い画面では金額を商品情報の下へ配置 */
+@media (max-width: 360px) {
+    .order-item {
+        grid-template-columns: 56px minmax(0, 1fr);
+    }
+
+    .order-item-image {
+        grid-row: 1 / 3;
+        width: 56px;
+        height: 64px;
+    }
+
+    .order-item-amount {
+        grid-column: 2;
+    }
+}
