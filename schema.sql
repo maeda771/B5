@@ -148,17 +148,17 @@ CREATE TABLE `inventory_change_logs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- レビュー
--- review_id は設計書に自動採番の指定がないため、登録時に値を指定する。
+-- 同じ注文・商品に対するレビューは1件まで。
 CREATE TABLE `reviews` (
-    `review_id` INT NOT NULL,
-    `member_id` INT NOT NULL,
+    `review_id` INT NOT NULL AUTO_INCREMENT,
+    `order_id` INT NOT NULL,
     `product_id` INT NOT NULL,
     `rating` INT NOT NULL,
     PRIMARY KEY (`review_id`),
-    UNIQUE KEY `uq_reviews_member_product` (`member_id`, `product_id`),
+    UNIQUE KEY `uq_reviews_order_product` (`order_id`, `product_id`),
     KEY `idx_reviews_product` (`product_id`),
-    CONSTRAINT `fk_reviews_member`
-        FOREIGN KEY (`member_id`) REFERENCES `members` (`member_id`),
+    CONSTRAINT `fk_reviews_order`
+        FOREIGN KEY (`order_id`) REFERENCES `orders` (`order_id`),
     CONSTRAINT `fk_reviews_product`
         FOREIGN KEY (`product_id`) REFERENCES `products` (`product_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

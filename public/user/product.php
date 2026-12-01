@@ -129,131 +129,133 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </button>
         </div>
 
-        <!-- 商品名・価格 -->
-        <h1 class="user-product-name">
-            <?= htmlspecialchars(
-                $product['product_name'], ENT_QUOTES, 'UTF-8'
-            ) ?>
-        </h1>
+        <div class="user-product-info">
+            <!-- 商品名・価格 -->
+            <h1 class="user-product-name">
+                <?= htmlspecialchars(
+                    $product['product_name'], ENT_QUOTES, 'UTF-8'
+                ) ?>
+            </h1>
 
-        <p class="user-product-price">
-            ¥<?= number_format($product['product_price']) ?>
-            <small>（税込）</small>
-        </p>
+            <p class="user-product-price">
+                ¥<?= number_format($product['product_price']) ?>
+                <small>（税込）</small>
+            </p>
 
-        <!-- 平均評価とレビュー件数 -->
-        <?php renderRating($averageRating, $reviewCount); ?>
+            <!-- 平均評価とレビュー件数 -->
+            <?php renderRating($averageRating, $reviewCount); ?>
 
-        <!-- 商品説明 -->
-        <p class="user-product-description"><?= htmlspecialchars(
-            $product['description'], ENT_QUOTES, 'UTF-8'
-        ) ?></p>
+            <!-- 商品説明 -->
+            <p class="user-product-description"><?= htmlspecialchars(
+                $product['description'], ENT_QUOTES, 'UTF-8'
+            ) ?></p>
 
-        <!-- カート追加に失敗した場合 -->
-        <?php if ($errors): ?>
-            <div class="form-error" role="alert">
-                <?php foreach ($errors as $error): ?>
-                    <p><?= htmlspecialchars(
-                        $error, ENT_QUOTES, 'UTF-8'
-                    ) ?></p>
-                <?php endforeach; ?>
-            </div>
-        <?php endif; ?>
-
-        <!-- カラー・サイズ・数量の選択 -->
-        <form id="product-cart-form"
-            action="<?= htmlspecialchars(
-                'product.php?' . http_build_query([
-                    'product_id' => $productId,
-                    'return_to' => $returnUrl,
-                ]),
-                ENT_QUOTES,
-                'UTF-8'
-            ) ?>"
-        method="post">
-            <input type="hidden" name="token"
-                value="<?= htmlspecialchars($token, ENT_QUOTES, 'UTF-8') ?>">
-            <input type="hidden" name="product_id"
-                value="<?= (int) $productId ?>">
-            <!-- カラー -->
-            <fieldset class="user-product-options">
-                <legend>カラー</legend>
-                <div class="user-product-choices">
-                    <?php foreach ($colorOptions as $colorId => $color): ?>
-                        <?php
-                        $colorCode = preg_match(
-                            '/\A[0-9a-fA-F]{6}\z/',
-                            $color['code']
-                        ) ? $color['code'] : 'CCCCCC';
-                        ?>
-                        <label class="user-product-color-choice">
-                            <input type="radio"
-                                name="color_id"
-                                value="<?= (int) $colorId ?>"
-                                required>
-                            <span class="product-color-dot user-product-color-dot"
-                                style="background-color: #<?= $colorCode ?>"
-                                title="<?= htmlspecialchars(
-                                    $color['name'], ENT_QUOTES, 'UTF-8'
-                                ) ?>">
-                            </span>
-                            <span class="user-product-choice-name">
-                                <?= htmlspecialchars(
-                                    $color['name'], ENT_QUOTES, 'UTF-8'
-                                ) ?>
-                            </span>
-                        </label>
+            <!-- カート追加に失敗した場合 -->
+            <?php if ($errors): ?>
+                <div class="form-error" role="alert">
+                    <?php foreach ($errors as $error): ?>
+                        <p><?= htmlspecialchars(
+                            $error, ENT_QUOTES, 'UTF-8'
+                        ) ?></p>
                     <?php endforeach; ?>
                 </div>
-            </fieldset>
-            <!-- サイズ -->
-            <fieldset class="user-product-options">
-                <legend>サイズ</legend>
-                <div class="user-product-choices">
-                    <?php foreach ($sizeOptions as $size): ?>
-                        <label class="user-product-size-choice">
-                            <input type="radio"
-                                name="size"
-                                value="<?= htmlspecialchars(
-                                    $size, ENT_QUOTES, 'UTF-8'
-                                ) ?>"
-                                required>
-                            <span>
-                                <?= htmlspecialchars(
-                                    $size, ENT_QUOTES, 'UTF-8'
-                                ) ?>
-                            </span>
-                        </label>
-                    <?php endforeach; ?>
-                </div>
-            </fieldset>
+            <?php endif; ?>
 
-            <!-- 数量 -->
-            <div class="user-product-options" data-quantity-control>
-                <label for="product-quantity">数量</label>
-                <div class="user-product-quantity">
-                    <button type="button"
-                        id="product-quantity-minus" data-quantity-minus>−</button>
-                    <input type="number"
-                        id="product-quantity"
-                        name="quantity"
-                        value="1"
-                        min="1"
-                        step="1"
-                        readonly
-                        required>
-                    <button type="button"
-                        id="product-quantity-plus" data-quantity-plus>＋</button>
-                </div>
-            </div>
+            <!-- カラー・サイズ・数量の選択 -->
+            <form id="product-cart-form"
+                action="<?= htmlspecialchars(
+                    'product.php?' . http_build_query([
+                        'product_id' => $productId,
+                        'return_to' => $returnUrl,
+                    ]),
+                    ENT_QUOTES,
+                    'UTF-8'
+                ) ?>"
+            method="post">
+                <input type="hidden" name="token"
+                    value="<?= htmlspecialchars($token, ENT_QUOTES, 'UTF-8') ?>">
+                <input type="hidden" name="product_id"
+                    value="<?= (int) $productId ?>">
+                <!-- カラー -->
+                <fieldset class="user-product-options">
+                    <legend>カラー</legend>
+                    <div class="user-product-choices">
+                        <?php foreach ($colorOptions as $colorId => $color): ?>
+                            <?php
+                            $colorCode = preg_match(
+                                '/\A[0-9a-fA-F]{6}\z/',
+                                $color['code']
+                            ) ? $color['code'] : 'CCCCCC';
+                            ?>
+                            <label class="user-product-color-choice">
+                                <input type="radio"
+                                    name="color_id"
+                                    value="<?= (int) $colorId ?>"
+                                    required>
+                                <span class="product-color-dot user-product-color-dot"
+                                    style="background-color: #<?= $colorCode ?>"
+                                    title="<?= htmlspecialchars(
+                                        $color['name'], ENT_QUOTES, 'UTF-8'
+                                    ) ?>">
+                                </span>
+                                <span class="user-product-choice-name">
+                                    <?= htmlspecialchars(
+                                        $color['name'], ENT_QUOTES, 'UTF-8'
+                                    ) ?>
+                                </span>
+                            </label>
+                        <?php endforeach; ?>
+                    </div>
+                </fieldset>
+                <!-- サイズ -->
+                <fieldset class="user-product-options">
+                    <legend>サイズ</legend>
+                    <div class="user-product-choices">
+                        <?php foreach ($sizeOptions as $size): ?>
+                            <label class="user-product-size-choice">
+                                <input type="radio"
+                                    name="size"
+                                    value="<?= htmlspecialchars(
+                                        $size, ENT_QUOTES, 'UTF-8'
+                                    ) ?>"
+                                    required>
+                                <span>
+                                    <?= htmlspecialchars(
+                                        $size, ENT_QUOTES, 'UTF-8'
+                                    ) ?>
+                                </span>
+                            </label>
+                        <?php endforeach; ?>
+                    </div>
+                </fieldset>
 
-            <button type="submit"
-                class="common-button user-product-cart-button"
-                disabled>
-                <i class="fas fa-shopping-cart" aria-hidden="true"></i>
-                カートに入れる
-            </button>
-        </form>
+                <!-- 数量 -->
+                <div class="user-product-options" data-quantity-control>
+                    <label for="product-quantity">数量</label>
+                    <div class="user-product-quantity">
+                        <button type="button"
+                            id="product-quantity-minus" data-quantity-minus>−</button>
+                        <input type="number"
+                            id="product-quantity"
+                            name="quantity"
+                            value="1"
+                            min="1"
+                            step="1"
+                            readonly
+                            required>
+                        <button type="button"
+                            id="product-quantity-plus" data-quantity-plus>＋</button>
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="common-button user-product-cart-button"
+                    disabled>
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    カートに入れる
+                </button>
+            </form>
+        </div>
     </main>
 
     <!-- 色・サイズ別の在庫数をJSへ渡す -->

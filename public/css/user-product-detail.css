@@ -243,3 +243,48 @@ fieldset.user-product-options {
     opacity: 0.6;
     cursor: wait;
 }
+
+/* PC：左に画像、右に商品情報 */
+@media (min-width: 768px) {
+    body.has-footer main.user-product-detail {
+        display: grid;
+        grid-template-columns:
+            minmax(0, 360px)
+            minmax(0, 420px);
+        align-items: start;
+        justify-content: center;
+        gap: 40px;
+
+        width: calc(100% - 120px);
+        max-width: none;
+        margin-left: 120px;
+        margin-right: 0;
+        padding: 40px 32px;
+        box-sizing: border-box;
+    }
+
+    .user-product-detail .user-product-image {
+        width: 100%;
+        max-width: 360px;
+        margin: 0;
+    }
+
+    .user-product-info {
+        min-width: 0;
+    }
+
+    .user-product-info .user-product-name {
+        margin-top: 0;
+    }
+
+    .user-product-info button[type="submit"] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 100%;
+        max-width: 360px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}

@@ -104,3 +104,16 @@
         grid-column: 2;
     }
 }
+
+/* 保存したレビューの評価 */
+.order-item-rating {
+    display: flex;
+    gap: 2px;
+    margin-top: 4px;
+    color: #CBCAC8;
+    font-size: 18px;
+}
+
+.order-item-rating .is-filled {
+    color: #EFD035;
+}

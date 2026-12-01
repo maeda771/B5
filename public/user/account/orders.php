@@ -85,7 +85,23 @@ require_once __DIR__ . '/../../../app/views/components/order-item.php';
                         'product_id' => (int) $item['product_id'],
                     ]);
 
-                    renderOrderItem($item, $reviewUrl);
+                    $reviewRating = isset($item['review_rating'])
+                        ? (int) $item['review_rating']
+                        : null;
+
+                    // 未登録の商品にだけレビュー画面へのリンクを付ける。
+                    $reviewUrl = $reviewRating === null
+                        ? 'review.php?' . http_build_query([
+                            'order_id' => (int) $order['order_id'],
+                            'product_id' => (int) $item['product_id'],
+                        ])
+                        : null;
+
+                    renderOrderItem(
+                        $item,
+                        $reviewUrl,
+                        $reviewRating
+                    );
                     ?>
                 <?php endforeach; ?>
 

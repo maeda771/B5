@@ -36,7 +36,6 @@ function getMemberOrders(
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
-// 自分の注文に含まれる購入商品を取得
 function getMemberOrderItems(
     PDO $pdo,
     int $memberId,
@@ -53,7 +52,8 @@ function getMemberOrderItems(
             colors.color_name,
             colors.color_code,
             products.product_name,
-            products.image
+            products.image,
+            reviews.rating AS review_rating
         FROM order_details
         INNER JOIN orders
             ON orders.order_id = order_details.order_id
@@ -64,6 +64,9 @@ function getMemberOrderItems(
             ON products.product_id = product_details.product_id
         INNER JOIN colors
             ON colors.color_id = product_details.color_id
+        LEFT JOIN reviews
+            ON reviews.order_id = order_details.order_id
+           AND reviews.product_id = product_details.product_id
         WHERE orders.member_id = ?
           AND orders.order_id = ?
         ORDER BY order_details.order_detail_id ASC

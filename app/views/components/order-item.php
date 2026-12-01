@@ -3,7 +3,8 @@
 // 注文履歴・購入完了・レビュー完了画面で使用
 function renderOrderItem(
     array $item,
-    ?string $reviewUrl = null
+    ?string $reviewUrl = null,
+    ?int $rating = null
 ): void {
     ?>
     <div class="order-item">
@@ -42,6 +43,20 @@ function renderOrderItem(
                     $item['size'], ENT_QUOTES, 'UTF-8'
                 ) ?>
             </p>
+
+            <?php if ($rating !== null): ?>
+                <div class="order-item-rating"
+                    aria-label="<?= (int) $rating ?>つ星">
+                    <?php for ($star = 1; $star <= 5; $star++): ?>
+                        <i
+                            class="fas fa-star <?= $star <= $rating
+                                ? 'is-filled'
+                                : '' ?>"
+                            aria-hidden="true"
+                        ></i>
+                    <?php endfor; ?>
+                </div>
+            <?php endif; ?>
 
             <?php if ($reviewUrl !== null): ?>
                 <a class="order-item-review"
