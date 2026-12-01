@@ -1,0 +1,466 @@
+/* =========================
+   全体設定
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    background-color: #f5f6f8;
+    font-family: "Noto Sans JP", sans-serif;
+    color: #333;
+}
+
+.register-container {
+    max-width: 650px;
+    margin: 0 auto;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+    overflow: visible;
+}
+
+/* =========================
+   ヘッダー
+========================= */
+
+.register-container .header {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 25px 20px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+/* =========================
+   ステップ表示
+========================= */
+
+.step-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background-color: #fafafa;
+}
+
+/* ステップ移動用フォーム */
+
+.step-nav-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+/* ステップ共通 */
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 85px;
+    color: #aaa;
+    font-size: 13px;
+    gap: 8px;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+}
+
+/* クリックできるステップ */
+
+.step-nav-form button.step {
+    padding: 0;
+    cursor: pointer;
+}
+
+/* マウスを乗せたとき */
+
+.step-nav-form button.step:hover .step-number {
+    opacity: 0.8;
+}
+
+/* 数字 */
+
+.step-number {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    background-color: #ddd;
+}
+
+/* 現在のステップ */
+
+.step.active {
+    color: #5E935B;
+    font-weight: bold;
+}
+
+.step.active .step-number {
+    background-color: #5E935B;
+}
+
+/* 完了したステップ */
+
+.step.completed {
+    color: #5E935B;
+}
+
+.step.completed .step-number {
+    background-color: #5E935B;
+}
+
+/* ステップ間の線 */
+
+.step-line {
+    width: 65px;
+    height: 2px;
+    background-color: #ddd;
+    margin-bottom: 23px;
+}
+
+/* 完了したステップの線 */
+
+.step-line.completed-line {
+    background-color: #5E935B;
+}
+
+/* =========================
+   フォーム
+========================= */
+
+.form-area {
+    padding: 35px 45px 130px;
+}
+
+.form-area h3 {
+    margin: 0 0 10px;
+    font-size: 21px;
+    position: static;
+}
+
+.description {
+    margin-bottom: 30px;
+    color: #888;
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    background-color: #fff;
+    transition: 0.2s;
+}
+
+/* 入力欄を選択したとき */
+
+.form-group input:focus {
+    border-color: #5E935B;
+    box-shadow: 0 0 0 2px rgba(94, 147, 91, 0.12);
+}
+
+.form-group input::placeholder {
+    color: #bbb;
+}
+
+/* =========================
+   パスワード
+========================= */
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 50px;
+}
+
+.eye-button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+/* =========================
+   画面下部固定ボタン
+========================= */
+
+.register-container .bottom-button {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 20px;
+    background-color: transparent;
+    border: none;
+    z-index: 1000;
+}
+
+/* 緑色のボタン */
+
+.register-container .bottom-button .button,
+.register-container .bottom-button .next-button {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: 52px;
+    margin: 0 auto;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #66995F;
+    color: white;
+
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* =========================
+   確認画面
+========================= */
+
+.confirm-area {
+    padding: 20px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    margin-top: 25px;
+}
+
+.confirm-area h4 {
+    font-size: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.confirm-area p {
+    font-size: 14px;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   エラーメッセージ
+========================= */
+
+.error-message {
+    padding: 13px;
+    margin-bottom: 20px;
+    color: #c0392b;
+    background-color: #fff0ee;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* =========================
+   完了画面
+========================= */
+
+.complete-area {
+    text-align: center;
+}
+
+.complete-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background-color: #e8f0e7;
+    color: #5E935B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.complete-area h3 {
+    font-size: 22px;
+    color: #5E935B;
+}
+
+.complete-message {
+    line-height: 1.9;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+/* =========================
+   案内カード
+========================= */
+
+.guide-card {
+    padding: 20px;
+    border: 1px solid #e5e5e5;
+    border-radius: 9px;
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.shopping-card {
+    background-color: #e8f0e7;
+}
+
+.home-card {
+    background-color: #e5f0f1;
+}
+
+.guide-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.guide-icon {
+    font-size: 35px;
+}
+
+.guide-text {
+    flex: 1;
+}
+
+.guide-label {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.guide-text p {
+    margin: 7px 0 0;
+    font-size: 13px;
+    color: #888;
+    line-height: 1.7;
+}
+
+/* 案内ボタン */
+
+.guide-button,
+.home-button {
+    display: block;
+    padding: 13px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* お買い物の流れ */
+
+.guide-button {
+    background-color: #5E935B;
+    color: #fff;
+}
+
+.guide-button:hover {
+    background-color: #4D7D4A;
+}
+
+/* ホームへ */
+
+.home-button {
+    background-color: #fff;
+    border: 1px solid #5E935B;
+    color: #5E935B;
+}
+
+/* =========================
+   スマホ対応
+========================= */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 0;
+        background-color: #fff;
+    }
+
+    .register-container {
+        border-radius: 0;
+        box-shadow: none;
+        min-height: 100vh;
+    }
+
+    .register-container .header {
+        padding: 20px 15px;
+    }
+
+    .header h2 {
+        font-size: 20px;
+    }
+
+    .step-area {
+        padding: 25px 10px;
+    }
+
+    .step {
+        min-width: 75px;
+        font-size: 12px;
+    }
+
+    .step-line {
+        width: 35px;
+    }
+
+    .form-area {
+        padding: 30px 20px 130px;
+    }
+
+    .form-area h3 {
+        font-size: 19px;
+    }
+
+    .register-container .bottom-button {
+        padding: 12px 15px;
+        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .register-container .bottom-button .button,
+    .register-container .bottom-button .next-button {
+        height: 48px;
+        font-size: 14px;
+    }
+
+    .guide-card {
+        padding: 15px;
+    }
+}
