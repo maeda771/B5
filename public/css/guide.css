@@ -1,0 +1,251 @@
+/* 全体 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    background-color: #f4f5f3;
+    font-family: "Noto Sans JP", sans-serif;
+    color: #333;
+}
+
+/* ガイド全体 */
+.guide-container {
+    max-width: 650px;
+    min-height: 750px;
+    margin: 0 auto;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* ヘッダー */
+.guide-header {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.guide-header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+/* ステップ */
+.step-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 25px;
+    border-bottom: 1px solid #ddd;
+}
+
+.step {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #ccc;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.step.active {
+    background-color: #5e935b;
+}
+
+.step-line {
+    width: 35px;
+    height: 2px;
+    background-color: #ccc;
+}
+
+/* ガイド内容 */
+.guide-content {
+    padding: 25px;
+    min-height: 490px;
+}
+
+.guide-page {
+    display: none;
+    background-color: #e0eddd;
+    padding: 25px 20px;
+    border-radius: 15px;
+    text-align: center;
+    min-height: 440px;
+}
+
+.guide-page.active {
+    display: block;
+}
+
+/* STEP表示 */
+.page-number {
+    color: #5e935b;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 0 10px;
+}
+
+/* タイトル */
+.guide-page h2 {
+    font-size: 25px;
+    margin: 10px 0 20px;
+    line-height: 1.5;
+}
+
+/* 説明文 */
+.description {
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* 画像 */
+.image-area {
+    width: 100%;
+    min-height: 180px;
+    background-color: #fff;
+    border: 2px dashed #9bbd96;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 10px;
+    margin: 20px 0;
+}
+
+.image-area img {
+    max-width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+}
+
+.image-area p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* ポイント */
+.point {
+    font-size: 15px;
+    font-weight: bold;
+    color: #477a44;
+    line-height: 1.7;
+}
+
+/* 完了画面 */
+.completion {
+    display: none;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 440px;
+}
+
+.completion.active {
+    display: flex;
+}
+
+.complete-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background-color: #5e935b;
+    color: white;
+    font-size: 40px;
+    line-height: 65px;
+    font-weight: bold;
+}
+
+/* ボタンエリア */
+.button-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 25px 25px;
+    gap: 10px;
+}
+
+.button-area button {
+    min-width: 120px;
+    height: 50px;
+    border: none;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.back-button {
+    background-color: #eee;
+    color: #444;
+}
+
+.next-button {
+    background-color: #5e935b;
+    color: white;
+}
+
+.button-area button:hover {
+    opacity: 0.8;
+}
+
+.button-area button:focus-visible {
+    outline: 3px solid #333;
+    outline-offset: 3px;
+}
+
+#page-count {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* スマホ対応 */
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .guide-container {
+        min-height: auto;
+    }
+
+    .guide-page h2 {
+        font-size: 21px;
+    }
+
+    .description {
+        font-size: 16px;
+    }
+
+    .step-area {
+        padding: 15px 10px;
+    }
+
+    .step-line {
+        width: 20px;
+    }
+
+    .guide-content {
+        padding: 15px;
+    }
+
+    .button-area {
+        padding: 10px 15px 20px;
+    }
+
+    .button-area button {
+        min-width: 100px;
+        font-size: 15px;
+    }
+
+}
