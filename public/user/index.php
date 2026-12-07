@@ -22,19 +22,19 @@ renderHeader('ポチっと商店', 'leaf');
              class="home-image">
         <!-- 右側：カテゴリ -->
         <div class="category-list">
-            <a href="products.php?category_id=1">
+            <a href="products.php?category=トップス">
                 <img src="../images/products/tops.png" alt="トップス">
             </a>
-            <a href="products.php?category_id=2">
+            <a href="products.php?category=ボトムス">
                 <img src="../images/products/bottoms.png" alt="ボトムス">
             </a>
-            <a href="products.php?category_id=3">
+            <a href="products.php?category=アウター">
                 <img src="../images/products/outer.png" alt="アウター">
             </a>
-            <a href="products.php?category_id=4">
+            <a href="products.php?category=シューズ">
                 <img src="../images/products/shoes.png" alt="シューズ">
             </a>
-            <a href="products.php?category_id=5">
+            <a href="products.php?category=その他・小物">
                 <img src="../images/products/others.png" alt="その他・小物">
             </a>
         </div>
