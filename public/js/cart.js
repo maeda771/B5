@@ -80,11 +80,15 @@
             }
         });
 
-        summary.querySelector('span').textContent =
-            `（${number(count)}点）`;
+        summary.querySelector('span').textContent =`（${number(count)}点）`;
+        summary.querySelector('strong').textContent =`¥${number(total)}`;
 
-        summary.querySelector('strong').textContent =
-            `¥${number(total)}`;
+        // 商品を選択していて、数量変更・削除の通信中でなければ進める
+        const checkoutButton = page.querySelector('#checkout-button');
+        if (checkoutButton) {
+            checkoutButton.disabled = count === 0
+                || rows().some(row => row.busy === true);
+        }
     }
 
     page.addEventListener('change', event => {

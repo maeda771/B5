@@ -73,7 +73,15 @@ foreach ($cartItems as $item) {
                     data-active="<?= (int) $item['is_deleted'] === 1 ? '0' : '1' ?>">
                     <!-- 商品画像・購入対象のチェック -->
                     <div class="cart-image">
-                        <input type="checkbox" class="cart-check" checked disabled>
+                        <input
+                            type="checkbox"
+                            class="cart-check"
+                            name="selected_ids[]"
+                            value="<?= (int) $item['product_details_id'] ?>"
+                            form="checkout-form"
+                            checked
+                            disabled
+                        >
                         <?php if (!empty($item['image'])): ?>
                             <img
                                 src="<?= htmlspecialchars(
@@ -155,7 +163,11 @@ foreach ($cartItems as $item) {
             <p>小計<span>（<?= number_format($totalQuantity) ?>点）</span></p>
             <strong>¥<?= number_format($totalPrice) ?></strong>
         </div>
-        <button type="button" class="button" disabled>購入手続きへ</button>
+        <form id="checkout-form" action="checkout.php" method="post">
+            <input type="hidden" name="token"
+                value="<?= htmlspecialchars($token, ENT_QUOTES, 'UTF-8') ?>">
+        </form>
+        <button type="submit" id="checkout-button" class="button" form="checkout-form" disabled>購入手続きへ</button>
         <?php endif; ?>
     </main>
 

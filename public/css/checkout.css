@@ -1,0 +1,115 @@
+/* U14 購入手続き画面 */
+.checkout-page {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 12px 16px 40px;
+    color: #333333;
+}
+
+/* 小計・配送料・請求額 */
+.checkout-amount-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.checkout-amount-row p {
+    margin: 0;
+}
+
+.checkout-amount-row p span {
+    color: #808080;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.checkout-shipping {
+    padding-top: 0;
+    color: #66625D;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.checkout-total {
+    border-top: 1px solid #DEDBD6;
+    border-bottom: 1px solid #DEDBD6;
+}
+
+.checkout-total strong {
+    font-size: 22px;
+}
+
+.checkout-total small {
+    font-size: 12px;
+}
+
+/* お届け先 */
+.checkout-address {
+    padding: 20px 12px;
+    border-bottom: 1px solid #DEDBD6;
+    text-align: left;
+}
+
+.checkout-address h1 {
+    margin-bottom: 6px;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.checkout-address p {
+    color: #66625D;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* 共通の商品表示部品を購入手続きの配置に合わせる */
+.checkout-items {
+    margin-top: 20px;
+    padding: 0 12px;
+    border: 1px solid #DEDBD6;
+    border-radius: 8px;
+}
+
+.checkout-items .order-item {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 6px 12px;
+}
+
+.checkout-items .order-item:last-child {
+    border-bottom: none;
+}
+
+.checkout-items .order-item-image {
+    grid-row: 1 / 3;
+    align-self: start;
+    width: 100px;
+    height: 100px;
+}
+
+.checkout-items .order-item-info {
+    text-align: left;
+}
+
+.checkout-items .order-item-amount {
+    grid-column: 2;
+}
+
+.checkout-items .order-item-quantity {
+    text-align: left;
+}
+
+.checkout-items .order-item-quantity::before {
+    content: "数量：";
+}
+
+/* 変更後 */
+.checkout-page .button {
+    margin: 24px auto 0;
+}
