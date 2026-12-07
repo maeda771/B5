@@ -58,6 +58,8 @@ if ($step == 'complete') {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- JavaScript -->
     <script src="../../js/script.js" defer></script>
+    <script src="../../js/address-search.js" defer></script>
+    <script src="../../js/password-toggle.js" defer></script>
 </head>
 <body>
 <div class="register-container">
@@ -188,7 +190,7 @@ if ($step == 'complete') {
                     <button
                         type="button"
                         class="eye-btn"
-                        onclick="togglePasswordConfirm()">
+                        onclick="togglePassword('password_confirm', 'eyeIconConfirm')">
                         <i id="eyeIconConfirm" class="fas fa-eye-slash"></i>
                     </button>
                 </div>
@@ -202,7 +204,7 @@ if ($step == 'complete') {
                     value="<?= h($phone) ?>"
                     required>
             </div>
-            <div class="bottom-button">
+            <div class="bottom-button member-form-actions">
                 <button type="submit" class="button">
                     お届け先情報へ
                 </button>
@@ -223,17 +225,35 @@ if ($step == 'complete') {
             <input type="hidden" name="phone" value="<?= h($phone) ?>">
             <div class="form-group">
                 <label>郵便番号 <span class="required">※必須</span></label>
+                <div class="member-form-postal">
                 <input
                     type="text"
+                    id="register-postal"
                     name="postal"
+                    inputmode="numeric"
+                    maxlength="7"
+                    pattern="[0-9]{7}"
                     placeholder="例：8120000"
                     value="<?= h($postal) ?>"
                     required>
+                <button type="button"
+                    class="common-button"
+                    data-address-search
+                    data-postal-target="#register-postal"
+                    data-address-target="#register-address">
+                    住所検索
+                </button>
+            </div>
+
+            <p class="description"
+                data-address-message
+                role="status"></p>
             </div>
             <div class="form-group">
                 <label>住所 <span class="required">※必須</span></label>
                 <input
                     type="text"
+                    id="register-address"
                     name="address"
                     placeholder="都道府県・市区町村・番地"
                     value="<?= h($address) ?>"
@@ -247,7 +267,7 @@ if ($step == 'complete') {
                     placeholder="建物名・部屋番号"
                     value="<?= h($building) ?>">
             </div>
-            <div class="bottom-button">
+            <div class="bottom-button member-form-actions">
                 <button type="submit" class="button">
                     確認画面へ
                 </button>
@@ -277,7 +297,7 @@ if ($step == 'complete') {
             <input type="hidden" name="postal" value="<?= h($postal) ?>">
             <input type="hidden" name="address" value="<?= h($address) ?>">
             <input type="hidden" name="building" value="<?= h($building) ?>">
-            <div class="bottom-button">
+            <div class="bottom-button member-form-actions">
                 <button type="submit" class="button">
                     会員登録する
                 </button>
@@ -337,35 +357,5 @@ if ($step == 'complete') {
         <?php endif; ?>
     </main>
 </div>
-<script>
-    // パスワード表示・非表示
-    function togglePassword() {
-        const password = document.getElementById("password");
-        const eyeIcon = document.getElementById("eyeIcon");
-        if (password.type === "password") {
-            password.type = "text";
-            eyeIcon.classList.remove("fa-eye-slash");
-            eyeIcon.classList.add("fa-eye");
-        } else {
-            password.type = "password";
-            eyeIcon.classList.remove("fa-eye");
-            eyeIcon.classList.add("fa-eye-slash");
-        }
-    }
-    // 確認用パスワード表示・非表示
-    function togglePasswordConfirm() {
-        const password = document.getElementById("password_confirm");
-        const eyeIcon = document.getElementById("eyeIconConfirm");
-        if (password.type === "password") {
-            password.type = "text";
-            eyeIcon.classList.remove("fa-eye-slash");
-            eyeIcon.classList.add("fa-eye");
-        } else {
-            password.type = "password";
-            eyeIcon.classList.remove("fa-eye");
-            eyeIcon.classList.add("fa-eye-slash");
-        }
-    }
-</script>
 </body>
 </html>

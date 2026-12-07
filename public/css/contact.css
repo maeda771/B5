@@ -1,0 +1,81 @@
+/* お問い合わせ画面 */
+.contact-page {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 48px 20px 40px;
+
+    color: #333333;
+    text-align: center;
+}
+
+/* 丸い電話アイコン */
+.contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+
+    background-color: #EDF4EA;
+    color: #4E7E49;
+    font-size: 32px;
+}
+
+.contact-page h1 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.contact-message {
+    margin-top: 20px;
+    color: #66625D;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* 電話番号 */
+.contact-number {
+    margin-top: 32px;
+    color: #456B43;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+}
+
+/* 電話するボタン */
+.contact-page .contact-call {
+    display: flex;
+    gap: 12px;
+
+    width: 100%;
+    max-width: 320px;
+    min-height: 56px;
+    margin: 20px auto 0;
+    border-radius: 8px;
+
+    font-size: 18px;
+}
+
+.contact-call:hover {
+    border-color: #4E7E49;
+    background-color: #4E7E49;
+}
+
+.contact-note {
+    margin-top: 16px;
+    color: #777777;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+@media (max-width: 374px) {
+    .contact-message br {
+        display: none;
+    }
+}

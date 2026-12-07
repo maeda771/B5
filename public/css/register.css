@@ -218,41 +218,9 @@ body {
     font-size: 17px;
 }
 
-/* =========================
-   画面下部固定ボタン
-========================= */
-
-.register-container .bottom-button {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    padding: 15px 20px;
-    background-color: transparent;
-    border: none;
-    z-index: 1000;
-}
 
 /* 緑色のボタン */
 
-.register-container .bottom-button .button,
-.register-container .bottom-button .next-button {
-    display: block;
-    width: 100%;
-    max-width: 560px;
-    height: 52px;
-    margin: 0 auto;
-
-    border: none;
-    border-radius: 8px;
-
-    background-color: #66995F;
-    color: white;
-
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-}
 
 /* =========================
    確認画面
@@ -447,17 +415,6 @@ body {
 
     .form-area h3 {
         font-size: 19px;
-    }
-
-    .register-container .bottom-button {
-        padding: 12px 15px;
-        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    }
-
-    .register-container .bottom-button .button,
-    .register-container .bottom-button .next-button {
-        height: 48px;
-        font-size: 14px;
     }
 
     .guide-card {

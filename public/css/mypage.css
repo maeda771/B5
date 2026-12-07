@@ -1,0 +1,135 @@
+/* マイページ全体 */
+.mypage {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    color: #333333;
+}
+
+/* 会員アイコンと氏名を横並びにする */
+.mypage .mypage-member {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    min-height: 104px;
+    padding: 20px 24px;
+}
+
+.mypage .mypage-member-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #D9D9D9;
+    color: #808080;
+    font-size: 30px;
+}
+
+.mypage .mypage-member-name {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+
+    color: #222222;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.mypage .mypage-member-name small {
+    margin-left: 6px;
+    font-size: 13px;
+}
+
+/* メニューの区切り線 */
+.mypage .mypage-menu {
+    border-top: 1px solid #CBCAC8;
+}
+
+/* アイコン・項目名・右矢印 */
+.mypage .mypage-menu > a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-height: 44px;
+    padding: 10px 20px;
+
+    border-bottom: 1px solid #CBCAC8;
+    background-color: transparent;
+    color: #222222;
+
+    font-size: 16px;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+.mypage .mypage-menu > a > i:first-child {
+    flex-shrink: 0;
+    width: 22px;
+    color: #456B43;
+    font-size: 19px;
+    text-align: center;
+}
+
+.mypage .mypage-menu > a > span {
+    flex: 1;
+    min-width: 0;
+}
+
+.mypage .mypage-menu > a > i:last-child {
+    flex-shrink: 0;
+    color: #222222;
+    font-size: 11px;
+}
+
+.mypage .mypage-menu > a:hover {
+    background-color: #EEECE8;
+}
+
+.mypage .mypage-menu > a:focus-visible {
+    outline: 3px solid #5E935B;
+    outline-offset: -3px;
+}
+
+/* PC */
+@media (min-width: 768px) {
+    body.has-footer main.mypage {
+        width: calc(100% - 120px);
+        max-width: none;
+        margin-left: 120px;
+        margin-right: 0;
+        padding-top: 20px;
+    }
+
+    .mypage .mypage-member {
+        gap: 20px;
+        padding: 24px 40px 32px;
+    }
+
+    .mypage .mypage-member-name {
+        font-size: 22px;
+    }
+
+    .mypage .mypage-menu > a {
+        min-height: 64px;
+        padding: 16px 40px;
+        gap: 18px;
+        font-size: 18px;
+    }
+
+    .mypage .mypage-menu > a > i:first-child {
+        width: 28px;
+        font-size: 23px;
+    }
+
+    .mypage .mypage-menu > a > i:last-child {
+        font-size: 13px;
+    }
+}

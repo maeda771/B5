@@ -12,6 +12,7 @@ session_start();
     <link rel="stylesheet" href="../../css/common.css">
     <link rel="stylesheet" href="../../css/login.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="../../js/password-toggle.js" defer></script>
 </head>
 <body>
 
@@ -86,29 +87,4 @@ session_start();
         </div>
 
     </form>
-
 </div>
-<script>
-    function togglePassword() {
-
-        const password = document.getElementById("password");
-        const eyeIcon = document.getElementById("eyeIcon");
-
-        if (password.type === "password") {
-
-            password.type = "text";
-
-            eyeIcon.classList.remove("fa-eye-slash");
-            eyeIcon.classList.add("fa-eye");
-
-        } else {
-
-            password.type = "password";
-
-            eyeIcon.classList.remove("fa-eye");
-            eyeIcon.classList.add("fa-eye-slash");
-        }
-    }
-</script>
-</body>
-</html>
