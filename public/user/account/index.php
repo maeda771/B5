@@ -72,7 +72,7 @@ if (!$member) {
                 <i class="fas fa-chevron-right" aria-hidden="true"></i>
             </a>
 
-            <a href="../contact.php">
+            <a href="contact.php">
                 <i class="fas fa-phone-alt" aria-hidden="true"></i>
                 <span>お問い合わせ</span>
                 <i class="fas fa-chevron-right" aria-hidden="true"></i>
