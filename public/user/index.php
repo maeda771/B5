@@ -1,29 +1,48 @@
 <!-- U10 ホーム画面 -->
-<!-- 実装する機能：トップス・ボトムス・アウター・シューズ・その他小物のカテゴリからU11への案内、共通ナビ。 -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/index.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <title>ホーム画面</title>
 </head>
 <body class="has-header has-footer">
-    <!-- ヘッダーの表示 -->
-    <?php 
-    require __DIR__ . '/../../app/views/layouts/header.php';
-    renderHeader('ポチっと商店','leaf');
-     ?>
-
-     <main>
-
-     
-     </main>
-
-    <?php 
-    // フッターの表示
-    require_once __DIR__ . '/../../app/views/layouts/footer.php';
-    renderFooter('home'); 
-    ?>
+<?php
+require __DIR__ . '/../../app/views/layouts/header.php';
+renderHeader('ポチっと商店', 'leaf');
+?>
+<main>
+    <div class="pc-layout">
+        <!-- 左側：バナー -->
+        <img src="../images/products/home.png"
+             alt="ホーム"
+             class="home-image">
+        <!-- 右側：カテゴリ -->
+        <div class="category-list">
+            <a href="item_list.php?category_id=1">
+                <img src="../images/products/tops.png" alt="トップス">
+            </a>
+            <a href="item_list.php?category_id=2">
+                <img src="../images/products/bottoms.png" alt="ボトムス">
+            </a>
+            <a href="item_list.php?category_id=3">
+                <img src="../images/products/outer.png" alt="アウター">
+            </a>
+            <a href="item_list.php?category_id=4">
+                <img src="../images/products/shoes.png" alt="シューズ">
+            </a>
+            <a href="item_list.php?category_id=5">
+                <img src="../images/products/others.png" alt="その他・小物">
+            </a>
+        </div>
+    </div>
+</main>
+<?php
+require_once __DIR__ . '/../../app/views/layouts/footer.php';
+renderFooter('home');
+?>
 </body>
+</html>
