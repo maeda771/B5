@@ -20,15 +20,15 @@
     height: 80px;
     margin: 0 auto 24px;
     border-radius: 50%;
-    background-color: #EDF4EA;
-    color: #4E7E49;
+    background-color: #5E935B;
+    color: #F9F7F3;
     font-size: 34px;
     line-height: 1;
 }
 
 .member-complete-card h2 {
     margin: 0;
-    color: #333333;
+    color: #456B43;
     font-size: 22px;
     font-weight: 700;
     line-height: 1.8;
@@ -36,7 +36,7 @@
 
 .member-complete-card p {
     margin-top: 16px;
-    color: #777777;
+    color: #121212;
     font-size: 16px;
     line-height: 1.7;
 }
