@@ -251,7 +251,8 @@ body{
 }
 
 .stock-edit-quantity button:disabled,
-.user-product-quantity button:disabled {
+.user-product-quantity button:disabled,
+.cart-quantity button:disabled {
     background-color: #BBBBBB;
     color: #66625D;
     cursor: not-allowed;
