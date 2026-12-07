@@ -2,12 +2,13 @@
 //　削除する商品のチェック・削除の実行
 require_once __DIR__ . '/../../app/auth.php';
 require_once __DIR__ . '/../../app/db.php';
-/* ログインしていなければログイン画面
+
+//ログインしていなければログイン画面
 if (getAdminId() === false) {
     header('Location: /B5/public/admin/login.php');
     exit;
 }
-*/
+
 require __DIR__ . '/../../app/admin/product-delete/return-url.php';
 try {
     require __DIR__ . '/../../app/admin/product-delete/validate.php';

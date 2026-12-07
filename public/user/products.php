@@ -19,6 +19,7 @@ $favoriteProductIds = $memberId !== false
 
 // 表示する共通部品を読み込む(並べ替え・絞り込み・ページ切り替え・商品カード)
 require_once __DIR__ . '/../../app/views/components/list/sort.php';
+require_once __DIR__ . '/../../app/views/components/list/search.php';
 require_once __DIR__ . '/../../app/views/components/list/filter.php';
 require_once __DIR__ . '/../../app/views/components/list/pagination.php';
 require_once __DIR__ . '/../../app/views/components/product-cards.php';
@@ -32,6 +33,11 @@ $result = searchProducts($pdo, $_GET, [
     'defaultPerPage' => 4,
     'priceFilter' =>true
 ]);
+
+// 選択中のカテゴリを画面タイトルにする
+$pageTitle = $result['category'] !== ''
+    ? $result['category']
+    : '商品一覧';
 
 // この画面で使う並べ替え。
 $sortOptions = [
@@ -97,16 +103,30 @@ $pageUrl = createListPageUrl('products.php', [
 <body class="has-header has-footer">
     <?php 
     require __DIR__ . '/../../app/views/layouts/header.php';
-    renderHeader('','back','index.php');
+    renderHeader($pageTitle, 'back', 'index.php');
     ?>
 
     <main class="c-list-page">
-        <!-- 並べ替え・絞り込み -->
+        <!-- 検索・並べ替え・絞り込み -->
         <form action="products.php" method="get" class="c-list-form" data-list-form>
             <!-- 検索文字と表示件数を引き継ぐ -->
             <input type="hidden" name="keyword"
                 value="<?= htmlspecialchars($result['keyword'], ENT_QUOTES, 'UTF-8') ?>">
             <input type="hidden" name="per_page" value="<?= $result['perPage'] ?>">
+            <div class="c-list-search-row">
+                <?php
+                renderListSearch(
+                    $result['keyword'],
+                    '商品名で検索',
+                    'keyword',
+                    '商品名で検索'
+                );
+                ?>
+
+                <button type="submit" class="common-button">
+                    検索
+                </button>
+            </div>
             <div class="c-list-controls">
                 <?php
                 renderListSort($sortOptions, $result['sort']);

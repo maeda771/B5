@@ -2,13 +2,13 @@
 // A04 商品登録画面
 // A05 カラー追加画面
 require_once __DIR__ . '/../../app/auth.php';
-/*
-ログインしていなければログイン画面へ
+
+//ログインしていなければログイン画面へ
 if (getAdminId() === false) {
     header('Location: /B5/public/admin/login.php');
     exit;
 }
-*/
+
 require_once __DIR__ . '/../../app/db.php';
 require __DIR__ . '/../../app/admin/product-create-data.php';
 ?>

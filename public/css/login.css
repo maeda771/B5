@@ -87,19 +87,17 @@ h1{
 
 /* ホームリンク */
 .home-link{
-    text-align: center;
-    margin-top: 25px;
-}
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
 
-.home-link a{
-    color: #5E935B;
-    text-decoration: none;
+    width: fit-content;
+    margin: 16px auto 0;
+    padding: 8px;
+    color: #456B43;
     font-size: 14px;
-    font-size: 20px;
-}
-
-.home-link a:hover{
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 /* PC */

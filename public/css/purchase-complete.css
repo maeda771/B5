@@ -1,0 +1,96 @@
+/* U15 購入完了画面 */
+.purchase-complete-page {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 28px 20px 40px;
+    color: #333333;
+}
+
+.purchase-complete-message {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.purchase-complete-message > i {
+    margin-bottom: 16px;
+    color: #5E935B;
+    font-size: 64px;
+}
+
+.purchase-complete-message h1 {
+    color: #456B43;
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+.purchase-complete-message p {
+    margin-top: 12px;
+    color: #66625D;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* 注文内容 */
+.purchase-complete-content {
+    padding: 12px;
+    border: 1px solid #DEDBD6;
+    border-radius: 8px;
+}
+
+.purchase-complete-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding-bottom: 8px;
+    border-bottom: 1px solid #DEDBD6;
+}
+
+.purchase-complete-heading h2 {
+    font-size: 16px;
+}
+
+.purchase-complete-heading span {
+    color: #808080;
+    font-size: 12px;
+}
+
+.purchase-complete-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 16px;
+    font-size: 14px;
+}
+
+.purchase-complete-total strong {
+    font-size: 20px;
+}
+
+/* ボタンの見た目はcommon.cssを使用 */
+.purchase-complete-page > .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 24px auto 0;
+    text-decoration: none;
+}
+
+.purchase-complete-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: fit-content;
+    margin: 16px auto 0;
+    padding: 8px;
+    color: #456B43;
+    font-size: 14px;
+    text-decoration: none;
+}

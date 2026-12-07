@@ -82,9 +82,10 @@ session_start();
             新規会員登録
         </button>
 
-        <div class="home-link">
-            <a href="index.php">ホームに戻る</a>
-        </div>
+        <a href="../index.php" class="home-link">
+            <i class="fas fa-home" aria-hidden="true"></i>
+            <span>ホームに戻る</span>
+        </a>
 
     </form>
 </div>
