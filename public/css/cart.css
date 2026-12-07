@@ -245,3 +245,68 @@
 .cart-page .cart-info p {
     text-align: left;
 }
+
+
+/* PCのカート画面 */
+@media (min-width: 768px) {
+    body.has-footer main.cart-page {
+        width: calc(100% - 120px);
+        max-width: 900px;
+
+        /* 左メニュー120pxを除いた範囲で中央に配置 */
+        margin-left: calc(
+            120px + max(0px, (100% - 1020px) / 2)
+        );
+        margin-right: auto;
+        padding: 28px 24px 48px;
+    }
+
+    .cart-items {
+        padding: 0 16px;
+    }
+
+    .cart-item {
+        grid-template-columns: 128px minmax(0, 1fr);
+        gap: 12px 20px;
+        padding: 20px 0;
+    }
+
+    .cart-image {
+        width: 128px;
+        height: 128px;
+    }
+
+    .cart-info {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cart-name {
+        font-size: 18px;
+    }
+
+    .cart-variant {
+        margin-top: 6px;
+        font-size: 14px;
+    }
+
+    .cart-price {
+        margin-top: 8px;
+        font-size: 24px;
+    }
+
+    .cart-controls {
+        margin-top: auto;
+        padding-top: 12px;
+    }
+
+    .cart-summary {
+        margin-top: 16px;
+        padding: 24px 16px;
+    }
+
+    .cart-page > .button {
+        margin-top: 32px;
+    }
+}

@@ -1,15 +1,13 @@
 <?php
-/*
-ログインしていなければログイン画面へ
 
+//ログインしていなければログイン画面へ
 require_once __DIR__ . '/../../app/auth.php';
 
 if (getAdminId() === false) {
     header('Location: /B5/public/admin/login.php');
     exit;
 }
-*/
-require_once __DIR__ . '/../../app/auth.php';
+
 require_once __DIR__ . '/../../app/db.php';
 require __DIR__ . '/../../app/admin/product-delete/initialize.php';
 

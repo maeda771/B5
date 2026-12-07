@@ -82,11 +82,15 @@
 }
 
 .purchase-complete-home {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
     width: fit-content;
     margin: 16px auto 0;
     padding: 8px;
     color: #456B43;
     font-size: 14px;
-    text-underline-offset: 3px;
+    text-decoration: none;
 }

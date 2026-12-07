@@ -3,13 +3,13 @@
 
 <?php
 require_once __DIR__ . '/../../app/auth.php';
-/*
-ログインしていなければログイン画面へ
+
+//ログインしていなければログイン画面へ
 if (getAdminId() === false) {
     header('Location: /B5/public/admin/login.php');
     exit;
 }
-*/
+
 
 require_once __DIR__ . '/../../app/db.php';
 

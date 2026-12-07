@@ -1,5 +1,5 @@
 <?php
-// U15 購入完了画面
+// U14 購入手続き画面
 
 require_once __DIR__ . '/../../../app/auth.php';
 
@@ -49,12 +49,12 @@ if (!$errors) {
     <link rel="stylesheet" href="../../css/common.css">
     <link rel="stylesheet" href="../../css/checkout.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <title>購入完了画面</title>
+    <title>購入手続き画面</title>
 </head>
 <body class="has-header">
     <?php
     require_once __DIR__ . '/../../../app/views/layouts/header.php';
-    renderHeader('購入完了', 'back', 'cart.php');
+    renderHeader('購入手続き', 'back', 'cart.php');
     ?>
 
     <main class="checkout-page">

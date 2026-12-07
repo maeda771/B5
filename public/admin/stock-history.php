@@ -2,13 +2,13 @@
 <!-- 実装する機能：在庫変動履歴表示。色・サイズ・変動区分・変動日での絞り込み、条件リセット、A07へ戻る操作。 -->
 <?php
 require_once __DIR__ . '/../../app/auth.php';
-/*
-ログインしていなければログイン画面へ
+
+//ログインしていなければログイン画面へ
 if (getAdminId() === false) {
     header('Location: /B5/public/admin/login.php');
     exit;
 }
-*/
+
 require_once __DIR__ . '/../../app/db.php';
 
 // URLから現在の商品番号取得

@@ -327,3 +327,19 @@
     background: #dcebd8;
     color: #5e935b;
 }
+
+/* 共通の検索欄と検索ボタン */
+.c-list-search-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.c-list-search-row > .c-list-search {
+    flex: 1;
+    min-width: 0;
+}
+
+.c-list-search-row > .common-button {
+    flex-shrink: 0;
+}

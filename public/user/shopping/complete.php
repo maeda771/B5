@@ -90,7 +90,8 @@ $orderItems = getMemberOrderItems(
         </a>
 
         <a href="../index.php" class="purchase-complete-home">
-            ホームに戻る
+            <i class="fas fa-home" aria-hidden="true"></i>
+            <span>ホームに戻る</span>
         </a>
     </main>
 </body>

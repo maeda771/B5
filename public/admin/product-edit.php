@@ -2,12 +2,12 @@
 // A06 商品詳細・編集画面
 require_once __DIR__ . '/../../app/auth.php';
 require_once __DIR__ . '/../../app/db.php';
-/* ログインしていなければログイン画面へ
+//ログインしていなければログイン画面へ
 if (getAdminId() === false) {
     header('Location: /B5/public/admin/login.php');
     exit;
 }
-*/
+
 require __DIR__ . '/../../app/admin/product-edit-data.php';
 ?>
 <!DOCTYPE html>
