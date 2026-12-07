@@ -32,7 +32,7 @@ if (
     $_SESSION['member_id'] = $member['member_id'];
     $_SESSION['member_name'] = $member['member_name'];
 
-    header('Location: ../index.php');
+    header('Location: index.php');
     exit();
 
 } else {

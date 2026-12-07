@@ -1,0 +1,129 @@
+/* メイン部分 */
+main {
+    padding: 0;
+}
+
+/* スマホ */
+.pc-layout {
+    display: block;
+}
+
+/* バナー */
+.home-image {
+    width: 100%;
+    max-width: 370px;
+    display: block;
+    margin: 0 auto 15px;
+    border-radius: 25px;
+}
+
+/* カテゴリ */
+.category-list {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+}
+
+/* 上段 */
+.category-list a:nth-child(1),
+.category-list a:nth-child(2),
+.category-list a:nth-child(3) {
+    grid-column: span 2;
+}
+
+/* 下段 */
+.category-list a:nth-child(4),
+.category-list a:nth-child(5) {
+    grid-column: span 3;
+}
+
+.category-list img {
+    width: 100%;
+    display: block;
+    border-radius: 18px;
+}
+
+/* =======================
+   PC表示
+======================= */
+
+@media screen and (min-width:1024px){
+
+    .pc-layout{
+        display:flex;
+        align-items:flex-start;
+        gap:40px;
+
+        width:100%;
+        max-width:1600px;
+        margin:20px auto;
+        padding:0 30px;
+    }
+
+    /* 左側バナー */
+    .home-image{
+        width:75%;
+        max-width:none;
+        margin:0;
+        flex-shrink:0;
+    }
+
+    /* 右側カテゴリ */
+    .category-list{
+        width:250px;
+        display:flex;
+        flex-direction:column;
+        gap:15px;
+    }
+    /* 全カテゴリ共通 */
+    .category-list a{
+        width:100%;
+    }
+    /* スマホ用のgrid指定を解除 */
+    .category-list a:nth-child(1),
+    .category-list a:nth-child(2),
+    .category-list a:nth-child(3),
+    .category-list a:nth-child(4),
+    .category-list a:nth-child(5){
+        grid-column:auto;
+        width:100%;
+    }
+
+    .category-list img{
+        width:100%;
+        height:auto;
+        display:block;
+        border-radius:20px;
+    }   
+
+    /* トップス */
+    .category-list a:nth-child(1){
+        grid-column:auto;
+    }
+
+    /* ボトムス */
+    .category-list a:nth-child(2){
+        grid-column:auto;
+    }
+
+    /* アウター */
+    .category-list a:nth-child(3){
+        grid-column:auto;
+    }
+
+    /* シューズ */
+    .category-list a:nth-child(4){
+        grid-column:auto;
+    }
+
+    /* その他・小物 */
+    .category-list a:nth-child(5){
+        width:100%;
+    }
+
+    .category-list img{
+        width:100%;
+        height:auto;
+        display:block;
+    }
+}
