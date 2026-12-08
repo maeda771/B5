@@ -1,0 +1,7 @@
+﻿区分,番号,氏名,メールアドレス,パスワード,初期状態
+会員,1,山田太郎,taro.yamada@example.com,Pochitto2026!,注文・お気に入り・カートあり
+会員,2,佐藤花子,hanako.sato@example.com,Pochitto2026!,注文・お気に入り・カートあり
+会員,3,田中健一,kenichi.tanaka@example.com,Pochitto2026!,注文・お気に入り・カートあり
+会員,4,鈴木美咲,misaki.suzuki@example.com,Pochitto2026!,履歴なし・空表示用
+管理者,1,高橋直樹,naoki.takahashi@example.com,Admin2026!,管理者機能の確認用
+管理者,2,中村由美,yumi.nakamura@example.com,Admin2026!,管理者機能の確認用
