@@ -8,38 +8,19 @@
 
 body {
     margin: 0;
-    padding: 30px 15px;
-    background-color: #f5f6f8;
+    padding: 80px 15px 30px;
+    background-color: #F9F7F3;
     font-family: "Noto Sans JP", sans-serif;
-    color: #333;
+    color: #66625D;
 }
 
 .register-container {
     max-width: 650px;
     margin: 0 auto;
-    background-color: #fff;
+    background-color: #F9F7F3;
     border-radius: 12px;
     box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
     overflow: visible;
-}
-
-/* =========================
-   ヘッダー
-========================= */
-
-.register-container .header {
-    position: static;
-    width: auto;
-    height: auto;
-    padding: 25px 20px;
-    text-align: center;
-    border-bottom: 1px solid #eee;
-}
-
-.header h2 {
-    margin: 0;
-    font-size: 23px;
-    font-weight: 700;
 }
 
 /* =========================
@@ -51,7 +32,7 @@ body {
     align-items: center;
     justify-content: center;
     padding: 30px 20px;
-    background-color: #fafafa;
+    background-color: #F9F7F3;
 }
 
 /* ステップ移動用フォーム */
@@ -71,7 +52,7 @@ body {
     align-items: center;
     min-width: 85px;
     color: #aaa;
-    font-size: 13px;
+    font-size: 20px;
     gap: 8px;
     border: none;
     background: transparent;
@@ -94,8 +75,9 @@ body {
 /* 数字 */
 
 .step-number {
-    width: 35px;
-    height: 35px;
+    width: 55px;
+    height: 55px;
+    font-size: 20px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -106,7 +88,6 @@ body {
 }
 
 /* 現在のステップ */
-
 .step.active {
     color: #5E935B;
     font-weight: bold;
@@ -149,10 +130,13 @@ body {
     padding: 35px 45px 130px;
 }
 
-.form-area h3 {
+.form-area h2 {
+    color: #66625D;
     margin: 0 0 10px;
-    font-size: 21px;
+    padding-bottom: 10px;
+    font-size: 23px;
     position: static;
+    border-bottom: 1px solid #CBCAC8;
 }
 
 .description {
@@ -176,11 +160,11 @@ body {
     width: 100%;
     height: 48px;
     padding: 0 14px;
-    border: 1px solid #ddd;
+    border: 1px solid #CBCAC8;
     border-radius: 6px;
     font-size: 14px;
     outline: none;
-    background-color: #fff;
+    background-color: #F9F7F3;
     transition: 0.2s;
 }
 
@@ -228,7 +212,7 @@ body {
 
 .confirm-area {
     padding: 20px;
-    border: 1px solid #eee;
+    border: 1px solid #CBCAC8;
     border-radius: 8px;
     margin-top: 25px;
 }
@@ -236,7 +220,7 @@ body {
 .confirm-area h4 {
     font-size: 16px;
     padding-bottom: 10px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #CBCAC8;
 }
 
 .confirm-area p {
@@ -378,8 +362,7 @@ body {
 @media screen and (max-width: 600px) {
 
     body {
-        padding: 0;
-        background-color: #fff;
+        padding: 80px 0 0;
     }
 
     .register-container {
@@ -388,21 +371,13 @@ body {
         min-height: 100vh;
     }
 
-    .register-container .header {
-        padding: 20px 15px;
-    }
-
-    .header h2 {
-        font-size: 20px;
-    }
-
     .step-area {
         padding: 25px 10px;
     }
 
     .step {
         min-width: 75px;
-        font-size: 12px;
+        font-size: 18px;
     }
 
     .step-line {
@@ -410,7 +385,7 @@ body {
     }
 
     .form-area {
-        padding: 30px 20px 130px;
+        padding: 5px 20px 13px;
     }
 
     .form-area h3 {
