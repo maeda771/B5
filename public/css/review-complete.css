@@ -64,7 +64,6 @@
     padding-bottom: 0;
     border-bottom: none;
 }
-
 /* マイページへ戻るリンク */
 .review-complete-back {
     display: flex;
@@ -74,19 +73,28 @@
 
     width: fit-content;
     min-height: 44px;
-    margin: 24px auto 0;
+    margin: 32px auto 0;
+    padding: 8px 12px;
 
     color: #456B43;
     font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
     text-decoration: none;
 }
 
-.review-complete-back > span {
-    text-decoration: none;
-}
-
-.review-complete-back > i {
+.review-complete-back i {
     font-size: 14px;
+}
+
+.review-complete-back:hover span {
+    text-decoration: underline;
+}
+
+.review-complete-back:focus-visible {
+    outline: 2px solid #456B43;
+    outline-offset: 4px;
+    border-radius: 4px;
 }
 
 /* PC */

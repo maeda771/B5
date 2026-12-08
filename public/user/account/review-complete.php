@@ -94,8 +94,8 @@ $savedRating = (int) $savedRating;
             ?>
         </section>
         <a href="index.php" class="review-complete-back">
-            <i class="fas fa-arrow-left" aria-hidden="true"></i>
-            <span>マイページに戻る</span>
+                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                <span>マイページへ戻る</span>
         </a>
     </main>
 

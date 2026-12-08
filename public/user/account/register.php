@@ -1,4 +1,10 @@
 <?php
+require_once __DIR__ . '/../../../app/csrf.php';
+$token = getCsrfToken();
+
+require_once __DIR__ . '/../../../app/members/validate.php';
+$errors = [];
+
 // POSTされた情報を取得
 $step = $_POST['step'] ?? '1';
 $name = $_POST['name'] ?? '';
@@ -17,6 +23,34 @@ if (!in_array($step, ['1', '2', '3', 'complete'], true)) {
 function h($value) {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 }
+// 入力チェック
+if ($step === 'complete') {
+    $values = [
+        'member_name' => $name,
+        'email' => $email,
+        'password' => $password,
+        'password_confirm' => $password_confirm,
+        'phone' => $phone,
+        'postal_code' => $postal,
+        'address' => $address,
+        'building_name' => $building,
+    ];
+
+    $errors = array_merge(
+        validateMemberDetails($values),
+        validateMemberPassword($values, true)
+    );
+    
+    // トークン確認
+    if (!verifyCsrfToken($_POST['token'] ?? null)) {
+        $errors[] = '操作を確認できませんでした。内容を確認して、もう一度登録してください。';
+    }
+
+    if ($errors) {
+        $step = '3';
+    }
+}
+
 // 会員登録処理
 if ($step == 'complete') {
     try {
@@ -41,9 +75,15 @@ if ($step == 'complete') {
             ':building' => $building
         ]);
     } catch (PDOException $e) {
-        echo '登録エラー：' . h($e->getMessage());
-        exit;
+    if ((int) ($e->errorInfo[1] ?? 0) === 1062) {
+        $errors[] = 'このメールアドレスは既に登録されています。別のメールアドレスを入力してください。';
+    } else {
+        $errors[] = '会員登録できませんでした。時間をおいて再度お試しください。';
+        error_log((string) $e);
     }
+
+    $step = '3';
+}
 }
 ?>
 <!DOCTYPE html>
@@ -57,15 +97,15 @@ if ($step == 'complete') {
     <link rel="stylesheet" href="../../css/register.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- JavaScript -->
-    <script src="../../js/script.js" defer></script>
     <script src="../../js/address-search.js" defer></script>
     <script src="../../js/password-toggle.js" defer></script>
 </head>
 <body>
-<div class="register-container">
-    <header class="header">
-        <h2>新規会員登録</h2>
-    </header>
+<div class="has-header">
+    <?php
+        require_once __DIR__ . '/../../../app/views/layouts/header.php';
+        renderHeader('新規会員登録');
+    ?>
     <!-- ステップ表示 -->
     <div class="step-area">
         <form method="POST" class="step-nav-form">
@@ -132,14 +172,27 @@ if ($step == 'complete') {
             <?php endif; ?>
         </form>
     </div>
+
+    <!-- エラー表示 -->
+    <?php if ($errors): ?>
+        <div class="form-error" role="alert">
+            <?php foreach ($errors as $error): ?>
+                <p><?= h($error) ?></p>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+
     <main class="form-area">
         <?php if ($step == '1'): ?>
         <!-- =========================
              STEP 1 お客様情報
         ========================= -->
-        <h3>お客様情報</h3>
+        <h2>お客様情報</h2>
         <form method="POST">
             <input type="hidden" name="step" value="2">
+            <input type="hidden" name="postal" value="<?= h($postal) ?>">
+            <input type="hidden" name="address" value="<?= h($address) ?>">
+            <input type="hidden" name="building" value="<?= h($building) ?>">
             <div class="form-group">
                 <label>お名前 <span class="required">※必須</span></label>
                 <input
@@ -214,7 +267,7 @@ if ($step == 'complete') {
         <!-- =========================
              STEP 2 お届け先情報
         ========================= -->
-        <h3>お届け先情報</h3>
+        <h2>お届け先情報</h2>
         <form method="POST">
             <input type="hidden" name="step" value="3">
             <!-- STEP1の情報を保持 -->
@@ -290,6 +343,8 @@ if ($step == 'complete') {
         </div>
         <form method="POST">
             <input type="hidden" name="step" value="complete">
+            <input type="hidden" name="token" value="<?= h($token) ?>">
+            <input type="hidden" name="password_confirm" value="<?= h($password_confirm) ?>">
             <input type="hidden" name="name" value="<?= h($name) ?>">
             <input type="hidden" name="email" value="<?= h($email) ?>">
             <input type="hidden" name="password" value="<?= h($password) ?>">
