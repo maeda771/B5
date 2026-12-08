@@ -53,7 +53,6 @@
                     <img src="../images/guide/step1.png"
                          alt="トップページの画面"
                          onerror="this.style.display='none'">
-                    <p>ここにトップページの画像を入れます</p>
                 </div>
                 <p class="point">
                     ポイント：気になるカテゴリーを押してみましょう！
@@ -73,7 +72,6 @@
                     <img src="../images/guide/step2.png"
                          alt="商品一覧の画面"
                          onerror="this.style.display='none'">
-                    <p>ここに商品一覧の画像を入れます</p>
                 </div>
                 <p class="point">
                     ポイント：値段や商品の内容をよく確認しましょう！
@@ -93,7 +91,6 @@
                     <img src="../images/guide/step3.png"
                          alt="商品詳細の画面"
                          onerror="this.style.display='none'">
-                    <p>ここに商品詳細の画像を入れます</p>
                 </div>
                 <p class="point">
                     ポイント：色・サイズ・個数を確認しましょう！
@@ -114,7 +111,6 @@
                     <img src="../images/guide/step4.png"
                          alt="買い物かごの画面"
                          onerror="this.style.display='none'">
-                    <p>ここに買い物かごの画像を入れます</p>
                 </div>
                 <p class="point">
                     ポイント：商品と個数に間違いがないか確認しましょう！
@@ -134,7 +130,6 @@
                     <img src="../images/guide/step5.png"
                          alt="注文確認の画面"
                          onerror="this.style.display='none'">
-                    <p>ここに注文確認の画像を入れます</p>
                 </div>
                 <p class="point">
                     ポイント：住所と金額を最後に確認しましょう！

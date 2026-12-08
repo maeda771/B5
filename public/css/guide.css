@@ -4,6 +4,8 @@
 }
 
 body {
+    height: 100vh;
+    height: 100dvh;
     margin: 0;
     padding: 30px 15px;
     background-color: #f4f5f3;
@@ -13,9 +15,15 @@ body {
 
 /* ガイド全体 */
 .guide-container {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
     max-width: 650px;
-    min-height: 750px;
+    height: 100%;
+    min-height: 0;
     margin: 0 auto;
+
     background-color: #fff;
     border: 1px solid #ccc;
     border-radius: 20px;
@@ -24,6 +32,7 @@ body {
 
 /* ヘッダー */
 .guide-header {
+    flex-shrink: 0;
     padding: 20px;
     text-align: center;
     border-bottom: 1px solid #ddd;
@@ -37,8 +46,10 @@ body {
 /* ステップ */
 .step-area {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
+
     padding: 20px 25px;
     border-bottom: 1px solid #ddd;
 }
@@ -49,9 +60,11 @@ body {
     border-radius: 50%;
     background-color: #ccc;
     color: #fff;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     font-weight: bold;
     flex-shrink: 0;
 }
@@ -68,73 +81,89 @@ body {
 
 /* ガイド内容 */
 .guide-content {
+    flex: 1;
+    min-height: 0;
     padding: 25px;
-    min-height: 490px;
 }
 
 .guide-page {
     display: none;
+    height: 100%;
+    min-height: 0;
+
     background-color: #e0eddd;
-    padding: 25px 20px;
+    padding: 16px 20px;
     border-radius: 15px;
     text-align: center;
-    min-height: 440px;
 }
 
 .guide-page.active {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 /* STEP表示 */
 .page-number {
+    flex-shrink: 0;
+    margin: 0;
+
     color: #5e935b;
     font-size: 16px;
     font-weight: bold;
-    margin: 0 0 10px;
 }
 
 /* タイトル */
 .guide-page h2 {
+    flex-shrink: 0;
+    margin: 0;
+
     font-size: 25px;
-    margin: 10px 0 20px;
     line-height: 1.5;
 }
 
 /* 説明文 */
 .description {
+    flex-shrink: 0;
+    margin: 0;
+
     font-size: 17px;
     line-height: 1.9;
-    margin-bottom: 20px;
 }
 
-/* 画像 */
+/* 残りの高さを画像に使う */
 .image-area {
-    width: 100%;
-    min-height: 180px;
-    background-color: #fff;
-    border: 2px dashed #9bbd96;
-    border-radius: 10px;
     display: flex;
+    flex: 1;
     align-items: center;
     justify-content: center;
-    flex-direction: column;
-    padding: 10px;
-    margin: 20px 0;
+
+    width: 100%;
+    max-width: 250px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 0;
+
+    border: 1px solid #DEDBD6;
+    border-radius: 12px;
+    background-color: #F9F7F3;
+    overflow: hidden;
 }
 
 .image-area img {
+    display: block;
+    width: 100%;
+    height: 100%;
     max-width: 100%;
-    max-height: 250px;
+    max-height: 100%;
     object-fit: contain;
-}
-
-.image-area p {
-    color: #777;
-    font-size: 14px;
 }
 
 /* ポイント */
 .point {
+    flex-shrink: 0;
+    margin: 0;
+
     font-size: 15px;
     font-weight: bold;
     color: #477a44;
@@ -146,7 +175,7 @@ body {
     display: none;
     justify-content: center;
     flex-direction: column;
-    min-height: 440px;
+    min-height: 0;
 }
 
 .completion.active {
@@ -154,12 +183,15 @@ body {
 }
 
 .complete-icon {
+    flex-shrink: 0;
     width: 65px;
     height: 65px;
     margin: 0 auto 15px;
+
     border-radius: 50%;
     background-color: #5e935b;
     color: white;
+
     font-size: 40px;
     line-height: 65px;
     font-weight: bold;
@@ -168,8 +200,10 @@ body {
 /* ボタンエリア */
 .button-area {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: space-between;
+
     padding: 15px 25px 25px;
     gap: 10px;
 }
@@ -177,8 +211,10 @@ body {
 .button-area button {
     min-width: 120px;
     height: 50px;
+
     border: none;
     border-radius: 30px;
+
     font-size: 17px;
     font-weight: bold;
     cursor: pointer;
@@ -204,19 +240,15 @@ body {
 }
 
 #page-count {
+    flex-shrink: 0;
     font-size: 16px;
     font-weight: bold;
 }
 
 /* スマホ対応 */
 @media screen and (max-width: 600px) {
-
     body {
         padding: 10px;
-    }
-
-    .guide-container {
-        min-height: auto;
     }
 
     .guide-page h2 {
@@ -247,5 +279,35 @@ body {
         min-width: 100px;
         font-size: 15px;
     }
+}
 
+/* 高さが少ない画面では、文字サイズを保って余白を縮める */
+@media screen and (max-height: 700px) {
+    body {
+        padding: 10px;
+    }
+
+    .guide-header {
+        padding: 10px;
+    }
+
+    .step-area {
+        padding: 10px;
+    }
+
+    .guide-content {
+        padding: 10px;
+    }
+
+    .guide-page {
+        padding: 10px;
+    }
+
+    .guide-page.active {
+        gap: 6px;
+    }
+
+    .button-area {
+        padding: 10px;
+    }
 }
