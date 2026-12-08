@@ -127,7 +127,7 @@ body {
 ========================= */
 
 .form-area {
-    padding: 35px 45px 130px;
+    padding: 5px 45px 130px;
 }
 
 .form-area h2 {
@@ -360,32 +360,26 @@ body {
 ========================= */
 
 @media screen and (max-width: 600px) {
-
     body {
         padding: 80px 0 0;
     }
-
     .register-container {
         border-radius: 0;
         box-shadow: none;
         min-height: 100vh;
     }
-
     .step-area {
         padding: 25px 10px;
     }
-
     .step {
         min-width: 75px;
         font-size: 18px;
     }
-
     .step-line {
         width: 35px;
     }
-
     .form-area {
-        padding: 5px 20px 13px;
+        padding: 5px 20px 130px;
     }
 
     .form-area h3 {

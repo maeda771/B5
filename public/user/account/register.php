@@ -100,8 +100,8 @@ if ($step == 'complete') {
     <script src="../../js/address-search.js" defer></script>
     <script src="../../js/password-toggle.js" defer></script>
 </head>
-<body>
-<div class="has-header">
+<body class="has-header">
+<div>
     <?php
         require_once __DIR__ . '/../../../app/views/layouts/header.php';
         renderHeader('新規会員登録');
