@@ -32,14 +32,23 @@ if (
     $_SESSION['member_id'] = $member['member_id'];
     $_SESSION['member_name'] = $member['member_name'];
 
-    header('Location: ../index.php');
+    // 戻り先が保存されてなければホームへ
+    $returnTo = $_SESSION['login_return_to']?? '/B5/public/user/index.php';
+
+    unset($_SESSION['login_return_to']);
+
+    header('Location: ' . $returnTo);
     exit();
 
 } else {
+    if (!$member) {
+        $_SESSION['login_error'] =
+            'このメールアドレスは登録されていません。下の「新規会員登録」ボタンから会員登録をお願いします。';
+    } else {
+        $_SESSION['login_error'] =
+            'メールアドレスまたはパスワードが違います';
+    }
 
-    $_SESSION['login_error'] =
-        'メールアドレスまたはパスワードが違います';
-
-    header('Location: login.php');
+    require __DIR__ . '/login.php';
     exit();
 }

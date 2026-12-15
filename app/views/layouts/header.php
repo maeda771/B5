@@ -47,7 +47,9 @@ function renderHeader(
 
             <?php if ($showLogin && !$isLoggedIn): ?>
                 <a class="header-login"
-                   href="/B5/public/user/account/login.php">
+                   href="/B5/public/user/account/login.php?return_to=<?= rawurlencode(
+                    $_SERVER['REQUEST_URI'] ?? '/B5/public/user/index.php'
+                ) ?>">
                     ログイン
                 </a>
             <?php endif; ?>

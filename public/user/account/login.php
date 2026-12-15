@@ -1,5 +1,22 @@
 <?php
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+
+header('Cache-Control: no-store');
+// 戻り先をセッションへ保存
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    $returnTo = $_GET['return_to'] ?? '';
+
+    $_SESSION['login_return_to'] =
+        is_string($returnTo)
+        && preg_match(
+            '~\A/B5/public/user/(?!account/)[a-zA-Z0-9/_-]+\.php(?:\?[^\x00-\x20\x7F]*)?\z~',
+            $returnTo
+        )
+        ? $returnTo
+        : '/B5/public/user/index.php';
+}
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -33,6 +50,7 @@ session_start();
                 type="email"
                 name="email"
                 placeholder="メールアドレスを入力"
+                value="<?= htmlspecialchars($email ?? '', ENT_QUOTES, 'UTF-8') ?>"
                 required>
         </div>
 
@@ -49,6 +67,7 @@ session_start();
                     id="password"
                     name="password"
                     placeholder="パスワードを入力"
+                    value="<?= htmlspecialchars($password ?? '', ENT_QUOTES, 'UTF-8') ?>"
                     required>
 
                 <button
