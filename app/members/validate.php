@@ -1,7 +1,10 @@
 <?php
 // 新規登録・会員情報変更で共通のバリデーションチェック
 
-function validateMemberDetails(array $values): array
+function validateMemberDetails(
+    array $values,
+    bool $includeAddress = true
+): array
 {
     $errors = [];
 
@@ -27,7 +30,9 @@ function validateMemberDetails(array $values): array
     if (!preg_match('/\A[0-9]{10,11}\z/', $phone)) {
         $errors[] = '電話番号はハイフンなしの10〜11桁で入力してください。';
     }
-
+    if (!$includeAddress) {
+        return $errors;
+    }
     if (!preg_match('/\A[0-9]{7}\z/', $postalCode)) {
         $errors[] = '郵便番号はハイフンなしの7桁で入力してください。';
     }

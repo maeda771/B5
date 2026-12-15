@@ -23,30 +23,44 @@ if (!in_array($step, ['1', '2', '3', 'complete'], true)) {
 function h($value) {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 }
-// 入力チェック
-if ($step === 'complete') {
-    $values = [
-        'member_name' => $name,
-        'email' => $email,
-        'password' => $password,
-        'password_confirm' => $password_confirm,
-        'phone' => $phone,
-        'postal_code' => $postal,
-        'address' => $address,
-        'building_name' => $building,
-    ];
 
+// 入力チェック
+$values = [
+    'member_name' => $name,
+    'email' => $email,
+    'password' => $password,
+    'password_confirm' => $password_confirm,
+    'phone' => $phone,
+    'postal_code' => $postal,
+    'address' => $address,
+    'building_name' => $building,
+];
+
+if (in_array($step, ['2', '3', 'complete'], true)) {
+    // お客様情報を確認
     $errors = array_merge(
-        validateMemberDetails($values),
+        validateMemberDetails($values, false),
         validateMemberPassword($values, true)
     );
-    
-    // トークン確認
-    if (!verifyCsrfToken($_POST['token'] ?? null)) {
-        $errors[] = '操作を確認できませんでした。内容を確認して、もう一度登録してください。';
-    }
 
     if ($errors) {
+        $step = '1';
+    } elseif (in_array($step, ['3', 'complete'], true)) {
+        // お届け先情報を確認
+        $errors = validateMemberDetails($values);
+
+        if ($errors) {
+            $step = '2';
+        }
+    }
+}
+
+// 登録確定時のトークン確認
+if ($step === 'complete') {
+    if (!verifyCsrfToken($_POST['token'] ?? null)) {
+        $errors[] =
+            '操作を確認できませんでした。内容を確認して、もう一度登録してください。';
+
         $step = '3';
     }
 }
@@ -74,6 +88,11 @@ if ($step == 'complete') {
             ':address' => $address,
             ':building' => $building
         ]);
+        $memberId = (int) $pdo->lastInsertId();
+        // 登録後にログイン状態にする
+        session_regenerate_id(true);
+        $_SESSION['member_id'] = $memberId;
+        $_SESSION['member_name'] = $name;
     } catch (PDOException $e) {
     if ((int) ($e->errorInfo[1] ?? 0) === 1062) {
         $errors[] = 'このメールアドレスは既に登録されています。別のメールアドレスを入力してください。';
