@@ -89,7 +89,7 @@ require_once __DIR__ . '/../../../app/views/components/order-item.php';
                         ? (int) $item['review_rating']
                         : null;
 
-                    // 未登録の商品にだけレビュー画面へのリンクを付ける。
+                   // 未評価の商品にレビュー画面へのリンクを表示
                     $reviewUrl = $reviewRating === null
                         ? 'review.php?' . http_build_query([
                             'order_id' => (int) $order['order_id'],

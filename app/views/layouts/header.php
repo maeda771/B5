@@ -19,7 +19,8 @@ require_once __DIR__ . '/../../auth.php';
 function renderHeader(
     string $pageTitle, 
     string $icon = 'none',
-    ?string $backUrl = null
+    ?string $backUrl = null,
+    bool $showLogin = true
 ): void
 {
     $isLoggedIn = getMemberId() !== false;
@@ -44,7 +45,7 @@ function renderHeader(
                 <?php endif; ?>
             </div>
 
-            <?php if (!$isLoggedIn): ?>
+            <?php if ($showLogin && !$isLoggedIn): ?>
                 <a class="header-login"
                    href="/B5/public/user/account/login.php">
                     ログイン

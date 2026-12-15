@@ -36,12 +36,9 @@ return (static function (PDO $pdo): array {
 
     // 注文番号・会員番号で検索
     if ($keyword !== '') {
-        $conditions[] = '(
-            CAST(orders.order_id AS CHAR) LIKE ?
-            OR CAST(orders.member_id AS CHAR) LIKE ?
-        )';
-        $params[] = '%' . $keyword . '%';
-        $params[] = '%' . $keyword . '%';
+   	 $conditions[] = '(orders.order_id = ? OR orders.member_id = ?)';
+    	$params[] = $keyword;
+   	 $params[] = $keyword;
     }
 
     // 注文の状態で絞り込み

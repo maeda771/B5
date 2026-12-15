@@ -3,7 +3,7 @@ session_start();
 
 require_once __DIR__ . '/../../../app/db.php';
 
-$email = $_POST['email'];
+$email = trim($_POST['email'] ?? '');
 $password = $_POST['password'];
 
 $sql = "
@@ -18,8 +18,7 @@ WHERE email = ?
 
 $stmt = $pdo->prepare($sql);
 $stmt->execute([$email]);
-
-$member = $stmt->fetch();
+$member = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (
     $member &&
@@ -33,7 +32,7 @@ if (
     $_SESSION['member_id'] = $member['member_id'];
     $_SESSION['member_name'] = $member['member_name'];
 
-    header('Location: index.php');
+    header('Location: ../index.php');
     exit();
 
 } else {

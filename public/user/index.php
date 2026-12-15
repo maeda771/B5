@@ -1,3 +1,6 @@
+<?php
+require_once __DIR__ . '/../../app/auth.php';
+?>
 <!-- U10 ホーム画面 -->
 <!DOCTYPE html>
 <html lang="ja">

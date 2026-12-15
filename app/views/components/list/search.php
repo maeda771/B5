@@ -11,6 +11,7 @@ function renderListSearch(string $value, string $placeholder = '検索', string 
             name="<?= listEscape($name) ?>"
             value="<?= listEscape($value) ?>" 
             placeholder="<?= listEscape($placeholder) ?>"
+	    maxlength="50"
         >
     </div>
 <?php

@@ -89,10 +89,10 @@
 
 /* メモ・注文番号 */
 .stock-history-note {
-    margin-top: 6px;
+    margin: 6px 0 0;
     color: #AEAEAE;
     font-size: 11px;
-    white-space: pre-wrap;
+    white-space: pre-line;
     overflow-wrap: anywhere;
 }
 

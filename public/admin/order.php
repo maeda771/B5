@@ -1,5 +1,5 @@
 <?php
-// A10 注文履歴画面
+// A11 注文詳細画面
 
 require_once __DIR__ . '/../../app/auth.php';
 
