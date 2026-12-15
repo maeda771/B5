@@ -32,7 +32,12 @@ if (
     $_SESSION['member_id'] = $member['member_id'];
     $_SESSION['member_name'] = $member['member_name'];
 
-    header('Location: ../index.php');
+    // 戻り先が保存されてなければホームへ
+    $returnTo = $_SESSION['login_return_to']?? '/B5/public/user/index.php';
+
+    unset($_SESSION['login_return_to']);
+
+    header('Location: ' . $returnTo);
     exit();
 
 } else {

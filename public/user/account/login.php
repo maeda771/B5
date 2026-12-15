@@ -4,6 +4,19 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 }
 
 header('Cache-Control: no-store');
+// 戻り先をセッションへ保存
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    $returnTo = $_GET['return_to'] ?? '';
+
+    $_SESSION['login_return_to'] =
+        is_string($returnTo)
+        && preg_match(
+            '~\A/B5/public/user/(?!account/)[a-zA-Z0-9/_-]+\.php(?:\?[^\x00-\x20\x7F]*)?\z~',
+            $returnTo
+        )
+        ? $returnTo
+        : '/B5/public/user/index.php';
+}
 ?>
 <!DOCTYPE html>
 <html lang="ja">
