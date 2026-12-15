@@ -3,6 +3,7 @@ require_once __DIR__ . '/../../../app/csrf.php';
 $token = getCsrfToken();
 
 require_once __DIR__ . '/../../../app/members/validate.php';
+require_once __DIR__ . '/../../../app/members/find.php';
 $errors = [];
 
 // POSTされた情報を取得
@@ -42,6 +43,20 @@ if (in_array($step, ['2', '3', 'complete'], true)) {
         validateMemberDetails($values, false),
         validateMemberPassword($values, true)
     );
+    if (!$errors) {
+        try {
+            require_once __DIR__ . '/../../../app/db.php';
+
+            if (isMemberEmailRegistered($pdo, $email)) {
+                $errors[] =
+                    'このメールアドレスは既に登録されています。別のメールアドレスを入力してください。';
+            }
+        } catch (PDOException $e) {
+            error_log((string) $e);
+            $errors[] =
+                '登録情報を確認できませんでした。時間をおいて再度お試しください。';
+        }
+    }
 
     if ($errors) {
         $step = '1';
@@ -93,16 +108,20 @@ if ($step == 'complete') {
         session_regenerate_id(true);
         $_SESSION['member_id'] = $memberId;
         $_SESSION['member_name'] = $name;
-    } catch (PDOException $e) {
-    if ((int) ($e->errorInfo[1] ?? 0) === 1062) {
-        $errors[] = 'このメールアドレスは既に登録されています。別のメールアドレスを入力してください。';
-    } else {
-        $errors[] = '会員登録できませんでした。時間をおいて再度お試しください。';
-        error_log((string) $e);
-    }
+        } catch (PDOException $e) {
+        if ((int) ($e->errorInfo[1] ?? 0) === 1062) {
+            $errors[] =
+                'このメールアドレスは既に登録されています。別のメールアドレスを入力してください。';
 
-    $step = '3';
-}
+            $step = '1';
+        } else {
+            $errors[] =
+                '会員登録できませんでした。時間をおいて再度お試しください。';
+
+            error_log((string) $e);
+            $step = '3';
+        }
+    }
 }
 ?>
 <!DOCTYPE html>
