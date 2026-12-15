@@ -1,5 +1,9 @@
 <?php
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+
+header('Cache-Control: no-store');
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -33,6 +37,7 @@ session_start();
                 type="email"
                 name="email"
                 placeholder="メールアドレスを入力"
+                value="<?= htmlspecialchars($email ?? '', ENT_QUOTES, 'UTF-8') ?>"
                 required>
         </div>
 
@@ -49,6 +54,7 @@ session_start();
                     id="password"
                     name="password"
                     placeholder="パスワードを入力"
+                    value="<?= htmlspecialchars($password ?? '', ENT_QUOTES, 'UTF-8') ?>"
                     required>
 
                 <button

@@ -36,10 +36,14 @@ if (
     exit();
 
 } else {
+    if (!$member) {
+        $_SESSION['login_error'] =
+            'このメールアドレスは登録されていません。下の「新規会員登録」ボタンから会員登録をお願いします。';
+    } else {
+        $_SESSION['login_error'] =
+            'メールアドレスまたはパスワードが違います';
+    }
 
-    $_SESSION['login_error'] =
-        'メールアドレスまたはパスワードが違います';
-
-    header('Location: login.php');
+    require __DIR__ . '/login.php';
     exit();
 }
