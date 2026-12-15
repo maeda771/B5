@@ -28,6 +28,7 @@ if (
         $member['password_hash']
     )
 ) {
+    session_regenerate_id(true);
 
     $_SESSION['admin_id'] = $member['admin_id'];
     $_SESSION['name'] = $member['name'];

@@ -170,7 +170,7 @@ require_once __DIR__ . '/../../../app/members/handle-update.php';
                 <label class="form-label" for="member-postal">
                     郵便番号 <span class="required">※必須</span>
                 </label>
-                <div class="member-form-postal">
+                <div class="member-edit-postal">
                     <input class="form-input"
                         type="text"
                         id="member-postal"

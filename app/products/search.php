@@ -25,9 +25,13 @@ function searchProducts(PDO $pdo, array $input, array $settings = []): array
     $conditions = ['p.is_deleted = FALSE'];
     $params = [];
     if ($keyword !== '') {
-        $conditions[] = '(p.product_name LIKE ? OR CAST(p.product_id AS CHAR) LIKE ?)';
-        $params[] = '%' . $keyword . '%';
-        $params[] = '%' . $keyword . '%';
+    	if (ctype_digit($keyword)) {
+        	$conditions[] = 'p.product_id = ?';
+        	$params[] = $keyword;
+    	} else {
+        	$conditions[] = 'p.product_name LIKE ?';
+        	$params[] = '%' . $keyword . '%';
+    	}
     }
     if ($category !== '') {
         $conditions[] = 'p.category = ?';

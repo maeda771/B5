@@ -3,7 +3,7 @@
     width: 100%;
     max-width: 650px;
     margin: 0 auto;
-    padding: 30px 20px 140px;
+    padding: 10px 20px 140px;
     color: #333333;
 }
 
@@ -76,7 +76,7 @@
 
 @media (max-width: 600px) {
     .member-edit-page {
-        padding: 30px 20px 40px;
+        padding: 8px 20px 40px;
     }
 }
 
@@ -121,7 +121,7 @@
     padding: 0 40px 6px;
     border-bottom: 1px solid #DEDBD6;
     color: #121212;
-    font-size: 18px;
+    font-size: 23px;
     font-weight: bold;
     line-height: 1.5;
 }

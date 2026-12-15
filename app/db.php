@@ -5,10 +5,10 @@
  * DB操作を行うファイルでは先頭で読み込みを行う
 */
 
-$host = 'localhost';
-$dbname = 'b5';
-$user = 'root';
-$password = '';
+$host = 'mysql404.phy.lolipop.lan';
+$dbname = 'LAA1706000-b5';
+$user = 'LAA1706000';
+$password = '0322';
 
 try {
     $pdo = new PDO(

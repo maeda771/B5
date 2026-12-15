@@ -61,7 +61,7 @@ session_start();
             </div>
         </div>
         <div class="forgot-password">
-            <a href="#">パスワードをお忘れの方</a>
+            <a href="reset-request.php">パスワードをお忘れの方</a>
         </div>
 
         <?php if (!empty($_SESSION['login_error'])) : ?>

@@ -1,7 +1,6 @@
-<!-- U16 検索画面 -->
-<!-- U17 並び替え・しぼり込み画面 -->
-
 <?php
+// U16 検索画面
+
 require_once __DIR__ . '/../../app/db.php';
 require_once __DIR__ . '/../../app/products/search.php';
 

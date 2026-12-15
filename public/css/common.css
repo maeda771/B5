@@ -27,18 +27,14 @@ body{
 /* 「ログイン」などの緑ボタン共通スタイル*/
 .button{
     width: 80%;
-    min-height: 70px;
-
+    min-height: 60px;
     display: block;
     margin: 90px auto 0;
-
     border: none;
-    border-radius: 30px;
-
+    border-radius: 40px;
     background: #66995F;
-
     color: white;
-    font-size: 24px;
+    font-size: 20px;
     font-weight: bold;
 }
 
@@ -62,7 +58,7 @@ body{
     margin-bottom: 16px;
     font-size: 28px;
     font-weight: bold;
-    color: #66625D;
+    color: #121212;
 }
 
 /* 入力エリア */
@@ -77,10 +73,11 @@ body{
 
     padding: 0 18px;
 
-    border: 1px solid #D5D5D5;
+    border: 1px solid #CBCAC8;
     border-radius: 12px;
 
     box-sizing: border-box;
+    background-color: #F9F7F3;
 }
 
 

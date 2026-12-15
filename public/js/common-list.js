@@ -1,13 +1,10 @@
-/* 一覧画面の共通操作。
- * SQL・商品名・カテゴリ名など画面固有の知識は持たない。
- * 縦長／横長の件数はmainのdata属性で指定する。
- */
+// 一覧画面の並べ替え・絞り込み・ページ切り替え
 (() => {
     document.querySelectorAll('[data-list-form]').forEach((form) => {
-        // 同じスクリプトが重複して読み込まれた場合の二重登録を防ぐ。
+        // 同じスクリプトが重複して読み込まれた場合の二重登録を防ぐ
         if (form.dataset.listReady) return;
         form.dataset.listReady = '1';
-        // 並べ替えを押した場合だけ、送信する並び順を更新する。
+        // 並べ替えを押した場合だけ、送信する並び順を更新
         form.addEventListener('submit', event => {
             const button = event.submitter;
 
@@ -17,7 +14,7 @@
         });
         form.querySelectorAll('[data-list-filter]').forEach((filter) => {
             filter.querySelector('[data-list-reset]')?.addEventListener('click', () => {
-                // 絞り込み項目だけをリセットし、検索語・並び順は維持する。
+                // 絞り込み項目だけをリセットし、検索語・並び順は維持
                 filter.querySelectorAll('input, select').forEach((input) => {
                     if (input.type === 'radio' || input.type === 'checkbox') {
                         input.checked = input.dataset.listDefaultChecked === '1';
@@ -50,7 +47,7 @@
         });
         function updatePageSize() {
             if (navigating) return;
-            // スマホのキーボード表示中は画面の向きの判定を待つ。
+ 
             if (main.contains(document.activeElement) && document.activeElement.matches('input, select, textarea')) return;
             const nextCount = orientation.matches ? portraitCount : landscapeCount;
             if (nextCount === currentCount) return;
@@ -70,7 +67,7 @@
         updatePageSize();
     });
 })();
-// 並べ替え・絞り込みの開閉をそろえる。
+
 (() => {
     const menus = [
         ...document.querySelectorAll(
@@ -79,7 +76,6 @@
     ];
 
     menus.forEach(menu => {
-        // 一方を開いたら、もう一方を閉じる。
         menu.addEventListener('toggle', () => {
             if (!menu.open) return;
 
@@ -89,7 +85,7 @@
         });
     });
 
-    // メニューの外側を押したら閉じる。
+    // メニューの外側を押したら閉じる
     document.addEventListener('click', event => {
         menus.forEach(menu => {
             if (!menu.contains(event.target)) {
@@ -99,7 +95,7 @@
     });
 })();
 
-// 価格スライダーの数値表示を更新する。
+// 価格スライダーの数値表示を更新
 (() => {
     document.querySelectorAll('[data-price-range]').forEach(range => {
         const min = range.querySelector('[data-price-min]');
@@ -107,7 +103,7 @@
         const label = range.querySelector('[data-price-label]');
 
         function updatePrice(event) {
-            // 下限と上限のつまみが逆転しないようにする。
+            // 下限と上限のつまみが逆転しないようにする
             if (Number(min.value) > Number(max.value)) {
                 if (event?.target === min) {
                     min.value = max.value;
@@ -121,7 +117,7 @@
                 + ' 〜 '
                 + `¥${Number(max.value).toLocaleString('ja-JP')}`;
 
-            // 選択中の価格範囲を、レールの緑色に反映する。
+            // 選択中の価格範囲を、レールの緑色に反映
             const sliders = range.querySelector('.c-list-price-sliders');
             const lowerLimit = Number(min.min);
             const upperLimit = Number(min.max);
@@ -135,7 +131,7 @@
                 '--price-max',
                 `${(Number(max.value) - lowerLimit) / width * 100}%`
             );
-            // 両方が右端で重なっても、下限のつまみを戻せるようにする。
+            // 両方が右端で重なっても、下限のつまみを戻せる
             min.style.zIndex = Number(min.value) === Number(min.max)
                 ? '2'
                 : '0';
@@ -144,7 +140,7 @@
         min.addEventListener('input', updatePrice);
         max.addEventListener('input', updatePrice);
 
-        // 既存のリセット処理で値が戻った後、表示も更新する。
+        // 既存のリセット処理で値が戻った後、表示も更新
         range.closest('[data-list-filter]')
             .querySelector('[data-list-reset]')
             ?.addEventListener('click', () => updatePrice());
@@ -174,7 +170,7 @@ document.querySelectorAll('.c-list-year-month').forEach(container => {
         select.addEventListener('change', updateDateSelection);
     });
 
-    // 絞り込み全体をリセットした後も、緑の表示を戻す。
+    // 絞り込み全体をリセットした後も、緑の表示を戻す
     container.closest('[data-list-filter]')
         ?.querySelector('[data-list-reset]')
         ?.addEventListener('click', () => {

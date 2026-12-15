@@ -1,6 +1,6 @@
-<!-- U11 商品一覧画面 -->
-<!-- 実装する機能：カテゴリ別商品一覧、並び替え、カテゴリ・価格での絞り込み、ページ移動、商品詳細への遷移、お気に入り登録・解除。U17相当の操作は検索画面と仕様を揃える。 -->
 <?php
+// U11 商品一覧画面
+
 require_once __DIR__ . '/../../app/db.php';
 require_once __DIR__ . '/../../app/products/search.php';
 
@@ -109,9 +109,6 @@ $pageUrl = createListPageUrl('products.php', [
     <main class="c-list-page">
         <!-- 検索・並べ替え・絞り込み -->
         <form action="products.php" method="get" class="c-list-form" data-list-form>
-            <!-- 検索文字と表示件数を引き継ぐ -->
-            <input type="hidden" name="keyword"
-                value="<?= htmlspecialchars($result['keyword'], ENT_QUOTES, 'UTF-8') ?>">
             <input type="hidden" name="per_page" value="<?= $result['perPage'] ?>">
             <div class="c-list-search-row">
                 <?php
